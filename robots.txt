@@ -1,0 +1,26 @@
+# robots.txt for MyWebsite
+# This file controls how search engines crawl your site
+
+# Allow all crawlers to access everything by default
+User-agent: *
+Allow: /
+
+# Specifically control Google Images crawler
+User-agent: Googlebot-Image
+# Disallow all images by default
+Disallow: /assets/images/
+# Allow only specific images to be indexed by Google Images
+Allow: /assets/images/33.png
+Allow: /assets/images/61.png
+Allow: /assets/images/62.png
+Allow: /assets/images/63.png
+Allow: /assets/images/64.png
+Allow: /assets/images/65.png
+Allow: /assets/images/66.png
+Allow: /assets/images/67.png
+Allow: /assets/images/100.png
+Allow: /assets/images/101.png
+
+# Sitemap location (if applicable)
+Sitemap: https://3bdelrahman-ibrahim.github.io/Portfolio/sitemap.xml
+
