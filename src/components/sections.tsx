@@ -1,14 +1,15 @@
+import { ArrowDown, ArrowDownToLine, ArrowUpRight, Boxes, Code2, Cpu, Database, FlaskConical, Languages, PanelsTopLeft, Play, Smartphone, Workflow } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowDownToLine, ArrowUpRight, Code2, Database, Languages, Play, Smartphone, Workflow, PanelsTopLeft, Cpu, Boxes, FlaskConical } from 'lucide-react';
-import { biography, experience, href, pages, processSteps, publicPath, services, site, skills, testimonials, type Locale, type Page } from '../data/site';
 import { publicProjects, statuses, type Project } from '../data/projects';
+import { biography, experience, href, pages, processSteps, publicPath, services, site, skills, testimonials, type Locale, type Page } from '../data/site';
+import { deliveryConfig } from '../lib/inquiry';
 import { Artwork, Gallery, Preferences, PrintButton, ProjectCard, ProjectGrid, ProjectIcon, ScrollToTop, Wordmark } from './controls';
 import { InquiryForm } from './inquiry-form';
-import { deliveryConfig } from '../lib/inquiry';
 
 const language = (locale:Locale) => (en:string, ar:string) => locale === 'ar' ? ar : en;
 const serviceIcons = [Smartphone,Database,Workflow,Boxes,PanelsTopLeft];
+const skillIcons = [Smartphone,Database,Workflow,Code2,Boxes];
 const links = [...site.socials, {label:'Email',href:site.email && 'mailto:' + site.email}].filter(link=>link.href);
 const socialMarks: Record<string, string> = {
   GitHub: 'github', LinkedIn: 'linkedin', Facebook: 'facebook',
@@ -34,7 +35,6 @@ function Portrait({locale,large=false}: {locale:Locale;large?:boolean}) {
   return <div className={'portrait' + (large?' large-portrait':'')}>{site.portrait ? <Image src={publicPath(site.portrait)} alt={site.name[locale]} width={640} height={640} sizes={large ? '320px' : '176px'} loading={large ? 'lazy' : 'eager'}/> : <Image src={publicPath('/icon.png')} alt={site.name[locale]} width={192} height={192} unoptimized/>}</div>;
 }
 
-
 export function Intro({eyebrow,title,description}: {eyebrow:string;title:string;description?:string}) {
   return <div className="page-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{description && <p className="lede">{description}</p>}</div>;
 }
@@ -57,10 +57,10 @@ function Stats({locale}: {locale:Locale}) {
 function ServiceList({locale, compact=false}: {locale:Locale;compact?:boolean}) {
   const l = language(locale);
   return <div className="service-list">{(compact ? services.slice(0,3) : services).map((service,index) => {
-    const Icon = serviceIcons[index];
+    const Icon = serviceIcons[index % serviceIcons.length];
     return <article key={service.id} id={service.id}><Icon size={24}/><div><h3>{service.name[locale]}</h3><p>{service.intro[locale]}</p>
-      {!compact && <ul className="chips">{service.items[locale].split(';').map(item => <li key={item}>{item}</li>)}</ul>}</div>
-      <Link className={compact ? 'icon service-link' : 'button secondary service-link'} aria-label={service.name[locale]} href={compact ? href(locale,'services') + '#' + service.id : href(locale,'contact')}><ArrowUpRight size={18}/>{!compact && l('Start an inquiry','ابدأ طلب مشروع')}</Link>
+      {!compact && <ul className="chips">{service.items[locale].split(/[;؛]/).map(item => item.trim()).filter(Boolean).map(item => <li key={item}>{item}</li>)}</ul>}</div>
+      <Link className={compact ? 'icon service-link' : 'button secondary service-link'} aria-label={compact ? service.name[locale] : undefined} href={compact ? href(locale,'services') + '#' + service.id : href(locale,'contact')}><ArrowUpRight size={18}/>{!compact && l('Start an inquiry','ابدأ طلب مشروع')}</Link>
     </article>;
   })}</div>;
 }
@@ -90,26 +90,44 @@ export function Home({locale}: {locale:Locale}) {
       <Stats locale={locale}/>
     </div></section>
     <div className="shell">
-      <section className="section home-work" id="work"><div className="section-heading"><SectionTitle eyebrow={l('PORTFOLIO','ملف الأعمال')} title={l('Selected work','أعمال مختارة')} description={l('Mobile apps, digital platforms, and software built for real-world use.','تطبيقات جوال ومنصات رقمية وبرمجيات لحالات استخدام واقعية.')}/><Link className="button secondary" href={href(locale,'projects')}>{l('All projects','كل المشاريع')} <ArrowUpRight size={16}/></Link></div><ProjectGrid locale={locale} projects={publicProjects.filter(project=>project.featured)}/></section>
+      <section className="section home-work" id="work">
+        <div className="section-heading">
+          <SectionTitle
+            eyebrow={l('PORTFOLIO', 'ملف الأعمال')}
+            title={l('Selected work', 'أعمال مختارة')}
+            description={l('Mobile applications, web applications, and AI automation built for real-world use.', 'تطبيقات الجوال والويب وحلول الذكاء الاصطناعي والأتمتة المصممة للاستخدام الفعلي.')}
+          />
+          <Link className="button secondary" href={href(locale, 'projects')}>
+            {l('All projects', 'كل المشاريع')} <ArrowUpRight size={16}/>
+          </Link>
+        </div>
+        <ProjectGrid locale={locale} projects={publicProjects.filter(project => project.featured)}/>
+      </section>
       <section className="section"><div className="section-heading"><SectionTitle eyebrow={l('SERVICES','الخدمات')} title={l('What I build','ما أعمل على بنائه')}/><Link href={href(locale,'services')} className="button secondary">{l('View services','عرض الخدمات')}</Link></div><ServiceList locale={locale} compact/></section>
-      {testimonials.length > 0 && <section className="section"><SectionTitle title={l('Client feedback','آراء العملاء')}/><div className="testimonials">{testimonials.map(item => <figure key={item.client + item.project}><blockquote>{item.review[locale]}</blockquote><figcaption>{item.photo && <Image src={item.photo} alt="" width={40} height={40}/>} {item.client} · {item.project}{item.country && ' · ' + item.country[locale]}{item.rating && ' · ' + item.rating + '/5'}{item.source && <a href={item.source}>{l('Read review','قراءة التقييم')}</a>}</figcaption></figure>)}</div></section>}
+      {testimonials.length > 0 && <section className="section"><SectionTitle title={l('Client feedback','آراء العملاء')}/><div className="testimonials">{testimonials.map(item => <figure key={item.client + item.project}><blockquote>{item.review[locale]}</blockquote><figcaption>{item.photo && <Image src={/^https?:/.test(item.photo) ? item.photo : publicPath(item.photo)} alt="" width={40} height={40}/>} {item.client} · {item.project}{item.country && ' · ' + item.country[locale]}{item.rating ? ' · ' + item.rating + '/5' : null}{item.source && <>{' · '}<a href={item.source}>{l('Read review','قراءة التقييم')}</a></>}</figcaption></figure>)}</div></section>}
       <Cta locale={locale}/>
     </div>
   </>;
 }
 
 function Timeline({locale}: {locale:Locale}) {
-  return <div className="timeline">{experience.map(event => <article key={event.period.en}><span className="micro">{event.period[locale]}</span><h3>{event.title[locale]}</h3><p>{event.detail[locale]}</p></article>)}</div>;
+  return <div className="timeline">{experience.map(event => <article key={event.period.en + event.title.en}><span className="micro">{event.period[locale]}</span><h3>{event.title[locale]}</h3><p>{event.detail[locale]}</p></article>)}</div>;
 }
 
 function Skills({locale}: {locale:Locale}) {
   const l = language(locale);
-  const icons = [Smartphone,Database,Workflow,Code2,Boxes];
   return <section className="section"><SectionTitle title={l('Technical skills','المهارات التقنية')}/><div className="skill-list">{skills.map((skill,index) => {
-    const Icon = icons[index];
+    const Icon = skillIcons[index % skillIcons.length];
     return <div key={skill.name.en}><h3><Icon size={18}/>{skill.name[locale]}</h3><ul className="chips">{skill.items.map(item => <li key={item} dir="ltr">{item}</li>)}</ul></div>;
   })}</div></section>;
 }
+
+const labItems = [
+  {Icon:Workflow, title:{en:'AI agents & n8n', ar:'الوكلاء الذكيون وn8n'}, body:{en:'Exploring ways to connect AI features, notifications, and routine workflows.', ar:'استكشاف طرق ربط ميزات الذكاء الاصطناعي والإشعارات وسير العمل المتكرر.'}},
+  {Icon:Cpu, title:{en:'BLE & IoT', ar:'البلوتوث منخفض الطاقة وإنترنت الأشياء'}, body:{en:'Device communication and real-time data in mobile interfaces.', ar:'الاتصال بالأجهزة وعرض البيانات الفورية في واجهات الجوال.'}},
+  {Icon:FlaskConical, title:{en:'Flutter experiments', ar:'تجارب Flutter'}, body:{en:'Prototyping interactions, localization patterns, and mobile interfaces.', ar:'نمذجة التفاعلات وأنماط الترجمة وواجهات الجوال.'}},
+  {Icon:Code2, title:{en:'Developer tools & open source', ar:'أدوات المطورين والمصدر المفتوح'}, body:{en:'Utilities and productivity ideas for everyday development.', ar:'أدوات وأفكار إنتاجية لعمليات التطوير اليومية.'}},
+];
 
 export function Interior({locale,page}: {locale:Locale;page:Exclude<Page,'home'>}) {
   const l = language(locale);
@@ -121,12 +139,7 @@ export function Interior({locale,page}: {locale:Locale;page:Exclude<Page,'home'>
     {page === 'services' && <><Intro eyebrow={pages.services[locale]} title={l('From idea to release','من الفكرة إلى الإطلاق')} description={l('Development services for teams building mobile apps, backend systems, and automated workflows.','خدمات تطوير للفرق التي تبني تطبيقات الجوال والأنظمة الخلفية وسير العمل المؤتمت.')}/><ServiceList locale={locale}/><Process locale={locale}/><Cta locale={locale}/></>}
     {page === 'experience' && <><Intro eyebrow={pages.experience[locale]} title={l('Experience & education','الخبرة والتعليم')} description={l('Mechatronics engineering, professional Flutter training, and software development across industries.','هندسة الميكاترونيات، وتدريب مهني في Flutter، وتطوير البرمجيات في قطاعات متعددة.')}/><Timeline locale={locale}/><Skills locale={locale}/></>}
     {page === 'lab' && <><Intro eyebrow={l('EXPLORATIONS','استكشافات')} title={pages.lab[locale]} description={l('A space for experiments, developer tools, automation workflows, and ideas in progress.','مساحة للتجارب وأدوات المطورين وسير العمل المؤتمت والأفكار قيد التطوير.')}/><div className="lab-list">
-      {[
-        [Workflow,l('AI agents & n8n','الوكلاء الذكيون وn8n'),l('Exploring ways to connect AI features, notifications, and routine workflows.','استكشاف طرق ربط ميزات الذكاء الاصطناعي والإشعارات وسير العمل المتكرر.')],
-        [Cpu,l('BLE & IoT','البلوتوث منخفض الطاقة وإنترنت الأشياء'),l('Device communication and real-time data in mobile interfaces.','الاتصال بالأجهزة وعرض البيانات الفورية في واجهات الجوال.')],
-        [FlaskConical,l('Flutter experiments','تجارب Flutter'),l('Prototyping interactions, localization patterns, and mobile interfaces.','نمذجة التفاعلات وأنماط الترجمة وواجهات الجوال.')],
-        [Code2,l('Developer tools & open source','أدوات المطورين والمصدر المفتوح'),l('Utilities and productivity ideas for everyday development.','أدوات وأفكار إنتاجية لعمليات التطوير اليومية.')],
-      ].map(([Icon,title,body]) => { const LabIcon = Icon as typeof Workflow; return <article key={String(title)}><LabIcon size={24}/><h2>{String(title)}</h2><p>{String(body)}</p></article>;})}</div><Socials locale={locale} text/></>}
+      {labItems.map(({Icon,title,body}) => <article key={title.en}><Icon size={24}/><h2>{title[locale]}</h2><p>{body[locale]}</p></article>)}</div><Socials locale={locale} text/></>}
     {page === 'contact' && <><Intro eyebrow={pages.contact[locale]} title={l('Let’s build something great.','لنبنِ شيئًا مميزًا.')} description={l('Have an idea for an app, digital platform, or automation? Tell me what you’d like to build.','هل لديك فكرة لتطبيق أو منصة رقمية أو حل للأتمتة؟ أخبرني بما ترغب في بنائه.')}/><div className="contact-layout"><aside><h2>{l('Direct contact','التواصل المباشر')}</h2><Socials locale={locale} text/></aside><InquiryForm locale={locale} enabled={process.env.GITHUB_PAGES_BUILD !== '1' && Boolean(deliveryConfig())}/></div></>}
     {page === 'resume' && <div className="resume">
       <Intro eyebrow={pages.resume[locale]} title={site.name[locale]} description={site.title[locale]}/>
@@ -157,19 +170,20 @@ export function CaseStudy({locale,project}: {locale:Locale;project:Project}) {
     [l('Solution & implementation','الحل والتنفيذ'),project.solution], [l('Technical architecture','البنية التقنية'),project.architecture],
     [l('Development challenges','تحديات التطوير'),project.challenges], [l('Results','النتائج'),project.results],
   ] as const;
+  const related = publicProjects.filter(other=>other.id!==project.id).slice(0,2);
   return <article className="shell interior case-study">
-    <nav className="breadcrumbs" aria-label={l('Breadcrumbs','مسار التنقل')}><Link href={href(locale,'projects')}>{pages.projects[locale]}</Link><span>/</span><span>{project.name[locale]}</span></nav>
+    <nav className="breadcrumbs" aria-label={l('Breadcrumbs','مسار التنقل')}><Link href={href(locale,'projects')}>{pages.projects[locale]}</Link><span>/</span><span aria-current="page">{project.name[locale]}</span></nav>
     <div className="case-heading"><ProjectIcon project={project} size={72}/><Intro eyebrow={project.category[locale]} title={project.name[locale]} description={project.description[locale]}/></div>
     <div className="case-meta tags">{project.status && <span>{statuses[project.status][locale]}</span>}{project.platforms.map(item=><span key={item}>{item}</span>)}{project.year && <span>{project.year}</span>}</div>
     <div className="store-actions">{project.googlePlayUrl && <a className="store" href={project.googlePlayUrl}><Play size={25}/><span><small>{l('GET IT ON','متاح على')}</small>Google Play</span></a>}{project.appStoreUrl && <a className="store" href={project.appStoreUrl}><Smartphone size={25}/><span><small>{l('DOWNLOAD ON THE','تنزيل من')}</small>App Store</span></a>}
-    {([['Website',project.websiteUrl],['GitHub',project.githubUrl],['Demo',project.demoUrl]] as const).map(([name,url])=>url && <a className="button secondary" key={name} href={url}>{name}</a>)}</div>
+    {([['Website',l('Website','الموقع'),project.websiteUrl],['GitHub','GitHub',project.githubUrl],['Demo',l('Demo','العرض التجريبي'),project.demoUrl]] as const).map(([id,label,url])=>url && <a className="button secondary" key={id} href={url}>{label}</a>)}</div>
     <Artwork project={project} locale={locale} full/>
     {project.screenshots.length > 0 && <Gallery project={project} locale={locale}/>}
     <div className="case-content"><div className="prose">{sections.map(([title,copy])=>copy && <section key={title}><h2>{title}</h2><p>{copy[locale]}</p></section>)}</div><aside>
       {project.features.length > 0 && <section><h2>{l('Key features','الميزات الرئيسية')}</h2><ul>{project.features.map(feature=><li key={feature.en}>{feature[locale]}</li>)}</ul></section>}
       {project.technologies.length > 0 && <section><h2>{l('Technology','التقنيات')}</h2><ul className="chips">{project.technologies.map(item=><li key={item} dir="ltr">{item}</li>)}</ul></section>}
     </aside></div>
-    <section className="section"><SectionTitle title={l('Related projects','مشاريع ذات صلة')}/><div className="project-grid">{publicProjects.filter(other=>other.id!==project.id).slice(0,2).map(other=><ProjectCard key={other.id} project={other} locale={locale}/>)}</div></section><Cta locale={locale}/>
+    {related.length > 0 && <section className="section"><SectionTitle title={l('Related projects','مشاريع ذات صلة')}/><div className="project-grid">{related.map(other=><ProjectCard key={other.id} project={other} locale={locale}/>)}</div></section>}<Cta locale={locale}/>
   </article>;
 }
 

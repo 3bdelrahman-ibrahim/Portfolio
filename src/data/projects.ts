@@ -1,7 +1,7 @@
 import { t, type Copy } from './site';
 
 export const categories = {
-  mobile: t('Mobile Application', 'تطبيقات الجوال'), web: t('Web', 'الويب'),
+  mobile: t('Mobile Application', 'تطبيقات الجوال'), web: t('Web Application', 'تطبيقات الويب'),
   automation: t('AI & Automation', 'الذكاء الاصطناعي والأتمتة'), backend: t('Backend Systems', 'الأنظمة الخلفية'),
   experiments: t('Experiments', 'التجارب'),
 };
