@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "build:pages": "node scripts/build-pages.mjs"
+    "build:pages": "node scripts/build-pages.mjs",
+    "deploy": "npm run build:pages && cp -R privacy redirect out/ && find out -name \".DS_Store\" -delete && gh-pages -d out --dotfiles"
   },
   "keywords": [],
   "author": "",
