@@ -30,7 +30,7 @@ await writeFile('out/index.html', `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta http-equiv="refresh" content="0;url=./en/">
-  <title>Abdelrahman Ibrahim | Flutter &amp; Mobile App Developer</title>
+  <title>Abdelrahman Ibrahim</title>
   <meta name="description" content="Abdelrahman Ibrahim’s software development portfolio in English and Arabic.">
   <link rel="canonical" href="./en/">
   ${verification ? `<meta name="google-site-verification" content="${verification}">` : ''}
