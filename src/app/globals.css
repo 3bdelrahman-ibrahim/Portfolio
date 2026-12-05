@@ -126,6 +126,7 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .filters button:hover {background:var(--hover)}
 .filters button[aria-pressed=true] {background:var(--elevated);border-color:var(--line);color:var(--text)}
 .project-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;align-items:stretch}
+.home-work-more {margin-block-start:22px;text-align:center}
 .project-card {min-width:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:border-color .2s,transform .2s}
 .project-card:hover {transform:translateY(-3px);border-color:var(--blue)}
 .project-compact {grid-column:1/-1}
@@ -155,12 +156,11 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .device:nth-child(3) {transform:rotate(8deg)}
 .device img {width:100%;height:auto;border-radius:11px}
 .app-icon {
-  display:grid;place-items:center;flex:none;width:48px;height:48px;;
+  display:grid;place-items:center;flex:none;width:48px;height:48px;overflow:hidden;
   border:1px solid rgba(255,255,255,.16);border-radius:12px;background:var(--app-background,var(--elevated));
 }
-.app-icon img {width:100%;height:100%;object-fit:contain;border-radius:12px}
-.case-heading>.app-icon {width:72px;height:72px;border-radius:12px}
-.case-heading>.app-icon img {border-radius:12px}
+.app-icon img {width:100%;height:100%;object-fit:cover}
+.case-heading>.app-icon {width:72px;height:72px}
 .tags,.chips {display:flex;gap:6px 8px;flex-wrap:wrap}
 .tags span,.chips li {list-style:none;background:var(--elevated);border:1px solid var(--line);border-radius:6px;padding:2px 9px;color:var(--sub);font-size:.83rem}
 .chips {padding:0;margin:12px 0 0}

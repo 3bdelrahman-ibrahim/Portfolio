@@ -102,6 +102,11 @@ export function Home({locale}: {locale:Locale}) {
           </Link>
         </div>
         <ProjectGrid locale={locale} projects={publicProjects.filter(project => project.featured)}/>
+        <div className="home-work-more">
+          <Link className="button secondary" href={href(locale, 'projects')}>
+            {l('Show more', 'عرض المزيد')} <ArrowUpRight size={16}/>
+          </Link>
+        </div>
       </section>
       <section className="section"><div className="section-heading"><SectionTitle eyebrow={l('SERVICES','الخدمات')} title={l('What I build','ما أعمل على بنائه')}/><Link href={href(locale,'services')} className="button secondary">{l('View services','عرض الخدمات')}</Link></div><ServiceList locale={locale} compact/></section>
       {testimonials.length > 0 && <section className="section"><SectionTitle title={l('Client feedback','آراء العملاء')}/><div className="testimonials">{testimonials.map(item => <figure key={item.client + item.project}><blockquote>{item.review[locale]}</blockquote><figcaption>{item.photo && <Image src={/^https?:/.test(item.photo) ? item.photo : publicPath(item.photo)} alt="" width={40} height={40}/>} {item.client} · {item.project}{item.country && ' · ' + item.country[locale]}{item.rating ? ' · ' + item.rating + '/5' : null}{item.source && <>{' · '}<a href={item.source}>{l('Read review','قراءة التقييم')}</a></>}</figcaption></figure>)}</div></section>}
