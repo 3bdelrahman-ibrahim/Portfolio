@@ -1,0 +1,72 @@
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { isLocale, pages, pageUrl, publicPath, site, t, type Page } from '../../../data/site';
+import { publicProjects } from '../../../data/projects';
+import { CaseStudy, Home, Interior } from '../../../components/sections';
+
+const descriptions = {
+  home:t('Abdelrahman Ibrahim is a Flutter developer in Cairo, Egypt. Explore his Android and iOS apps, backend development, and AI automation projects.','عبدالرحمن إبراهيم، مطور تطبيقات Flutter في القاهرة، مصر. استكشف تطبيقاته لأندرويد وآيفون ومشاريعه في تطوير الأنظمة الخلفية وأتمتة الذكاء الاصطناعي.'),
+  projects:t('Explore mobile applications and software projects by Abdelrahman Ibrahim.','استكشف تطبيقات الجوال والمشاريع البرمجية لعبدالرحمن إبراهيم.'),
+  about:t('Meet Abdelrahman Ibrahim and learn about his engineering background and development philosophy.','تعرّف على عبدالرحمن إبراهيم وخلفيته الهندسية وفلسفته في التطوير.'),
+  services:t('Flutter development, backend systems, AI integration, and digital product development.','تطوير Flutter والأنظمة الخلفية ودمج الذكاء الاصطناعي وتطوير المنتجات الرقمية.'),
+  experience:t('Software development experience, engineering education, and Flutter training.','خبرة تطوير البرمجيات والتعليم الهندسي والتدريب على Flutter.'),
+  lab:t('Explore Flutter, IoT, automation, and developer tool ideas.','استكشف أفكار Flutter وإنترنت الأشياء والأتمتة وأدوات المطورين.'),
+  contact:t('Get in touch with Abdelrahman Ibrahim to discuss your software project.','تواصل مع عبدالرحمن إبراهيم لمناقشة مشروعك البرمجي.'),
+  resume:t('View the CV of Abdelrahman Ibrahim, a Flutter and software developer.','السيرة المهنية لعبدالرحمن إبراهيم، مطور Flutter وبرمجيات.'),
+};
+
+function route(segments: string[] = []) {
+  if (segments.length === 0) return {page:'home' as const};
+  if (segments.length === 1 && segments[0] !== 'home' && Object.hasOwn(pages,segments[0])) return {page:segments[0] as Exclude<Page,'home'>};
+  if (segments.length === 2 && segments[0] === 'projects') {
+    const project = publicProjects.find(value=>value.slug===segments[1]);
+    if (project) return {page:'projects' as const,project};
+  }
+  notFound();
+}
+
+export function generateStaticParams() {
+  return [{segments:[]},...Object.keys(pages).filter(page=>page!=='home').map(page=>({segments:[page]})),...publicProjects.map(project=>({segments:['projects',project.slug]}))];
+}
+
+type Props = PageProps<'/[locale]/[[...segments]]'>;
+export async function generateMetadata({params}:Props):Promise<Metadata> {
+  const {locale,segments} = await params;
+  if (!isLocale(locale)) notFound();
+  const {page,project} = route(segments);
+  const title = page === 'home'
+    ? t('Abdelrahman Ibrahim | Flutter & Mobile App Developer in Egypt','عبدالرحمن إبراهيم | مطور تطبيقات Flutter في مصر')[locale]
+    : (project?.name[locale] || pages[page][locale]) + ' — ' + site.name[locale];
+  const description = project?.description[locale] || descriptions[page][locale];
+  const canonical = pageUrl(locale,page,project?.slug);
+  const english = pageUrl('en',page,project?.slug);
+  const arabic = pageUrl('ar',page,project?.slug);
+  return {metadataBase:new URL(site.origin),title,description,
+    alternates:{canonical,languages:{en:english,ar:arabic,'x-default':english}},
+    verification:process.env.GOOGLE_SITE_VERIFICATION ? {google:process.env.GOOGLE_SITE_VERIFICATION} : undefined,
+    robots:process.env.SITE_URL ? {index:true,follow:true,googleBot:{'max-image-preview':'large'}} : {index:false,follow:false},
+    openGraph:{type:'website',siteName:site.name[locale],title,description,url:canonical,locale:locale==='ar'?'ar_EG':'en_US',alternateLocale:[locale==='ar'?'en_US':'ar_EG'],images:[{url:publicPath('/share.png'),width:1200,height:630,alt:site.name[locale]}]},
+    twitter:{card:'summary_large_image',title,description,images:[publicPath('/share.png')]},
+  };
+}
+
+export default async function PortfolioPage({params}:Props) {
+  const {locale,segments} = await params;
+  if (!isLocale(locale)) notFound();
+  const {page,project} = route(segments);
+  const schema = project && (project.googlePlayUrl || project.appStoreUrl) ? {
+    '@context':'https://schema.org','@type':'SoftwareApplication',name:project.name[locale],description:project.description[locale],
+    operatingSystem:project.platforms.join(', '),installUrl:project.googlePlayUrl || project.appStoreUrl,
+  } : page === 'home' || page === 'about' ? {
+    '@context':'https://schema.org','@type':'ProfilePage',url:pageUrl(locale,page),inLanguage:locale,
+    mainEntity:{
+      '@type':'Person','@id':pageUrl('en')+'#abdelrahman-ibrahim',name:site.name[locale],
+      alternateName:locale==='ar'?[site.name.en,'عبد الرحمن إبراهيم']:[site.name.ar,'عبد الرحمن إبراهيم','عبدالرحمن ابراهيم','Abdel Rahman Ibrahim'],
+      jobTitle:site.title[locale],description:descriptions.home[locale],url:pageUrl(locale),
+      image:new URL(publicPath(site.portrait),site.origin).href,knowsLanguage:['ar','en'],
+      sameAs:site.socials.filter(link=>link.href).map(link=>link.href),
+    },
+  } : null;
+  return <>{schema && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>}
+    {project ? <CaseStudy locale={locale} project={project}/> : page === 'home' ? <Home locale={locale}/> : <Interior locale={locale} page={page}/>}</>;
+}

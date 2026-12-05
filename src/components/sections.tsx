@@ -1,0 +1,199 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowDown, ArrowDownToLine, ArrowUpRight, Code2, Database, Languages, Play, Smartphone, Workflow, PanelsTopLeft, Cpu, Boxes, FlaskConical } from 'lucide-react';
+import { biography, experience, href, pages, processSteps, publicPath, services, site, skills, testimonials, type Locale, type Page } from '../data/site';
+import { publicProjects, statuses, type Project } from '../data/projects';
+import { Artwork, Gallery, Preferences, PrintButton, ProjectCard, ProjectGrid, ProjectIcon, ScrollToTop, Wordmark } from './controls';
+import { InquiryForm } from './inquiry-form';
+import { deliveryConfig } from '../lib/inquiry';
+
+const language = (locale:Locale) => (en:string, ar:string) => locale === 'ar' ? ar : en;
+const serviceIcons = [Smartphone,Database,Workflow,Boxes,PanelsTopLeft];
+const links = [...site.socials, {label:'Email',href:site.email && 'mailto:' + site.email}].filter(link=>link.href);
+const socialMarks: Record<string, string> = {
+  GitHub: 'github', LinkedIn: 'linkedin', Facebook: 'facebook',
+  Instagram: 'instagram', WhatsApp: 'whatsapp',
+};
+
+function Socials({locale, text = false}: {locale:Locale; text?:boolean}) {
+  return <div className={'socials' + (text ? ' social-list' : '')}>{links.map(link => {
+    const isEmail = link.label === 'Email';
+    const mark = socialMarks[link.label];
+    const label = isEmail ? (locale === 'ar' ? 'البريد الإلكتروني عبر Gmail' : 'Gmail') : link.label;
+    return <a key={link.label} href={link.href} aria-label={label} className={text ? '' : 'icon'}>
+      {isEmail ? <Image src={publicPath('/icons/social/gmail.svg')} alt="" width={19} height={15} unoptimized/> :
+        link.label === 'TikTok' ? <Image className="social-tiktok" src={publicPath('/icons/social/tiktok.svg')} alt="" width={19} height={20} unoptimized/> :
+        mark ? <span className="social-mark" data-brand={mark} aria-hidden="true" style={{ maskImage: 'url(' + publicPath('/icons/social/' + mark + '.svg') + ')' }}/> :
+        <ArrowUpRight size={17} aria-hidden="true"/>}
+      {text && <span>{isEmail ? site.email : label}</span>}
+    </a>;
+  })}</div>;
+}
+
+function Portrait({locale,large=false}: {locale:Locale;large?:boolean}) {
+  return <div className={'portrait' + (large?' large-portrait':'')}>{site.portrait ? <Image src={publicPath(site.portrait)} alt={site.name[locale]} width={640} height={640} sizes={large ? '320px' : '176px'} loading={large ? 'lazy' : 'eager'}/> : <Image src={publicPath('/icon.png')} alt={site.name[locale]} width={192} height={192} unoptimized/>}</div>;
+}
+
+
+export function Intro({eyebrow,title,description}: {eyebrow:string;title:string;description?:string}) {
+  return <div className="page-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{description && <p className="lede">{description}</p>}</div>;
+}
+
+function SectionTitle({eyebrow,title,description}: {eyebrow?:string;title:string;description?:string}) {
+  return <div className="section-title">{eyebrow && <p className="eyebrow">{eyebrow}</p>}<h2>{title}</h2>{description && <p>{description}</p>}</div>;
+}
+
+function Stats({locale}: {locale:Locale}) {
+  const l = language(locale);
+  const stats = [
+    [Code2,l('≈4 years','نحو ٤ سنوات'),l('Software development','تطوير البرمجيات')],
+    [Smartphone,'Android & iOS',l('Cross-platform apps','تطبيقات متعددة المنصات')],
+    [Boxes,l('End-to-end','من الفكرة إلى الإطلاق'),l('Product development','تطوير المنتجات')],
+    [Languages,l('Arabic & English','العربية والإنجليزية'),l('Bilingual interfaces','واجهات ثنائية اللغة')],
+  ] as const;
+  return <div className="stats">{stats.map(([Icon,label,detail]) => <div key={label}><Icon size={19}/><div><strong>{label}</strong><small>{detail}</small></div></div>)}</div>;
+}
+
+function ServiceList({locale, compact=false}: {locale:Locale;compact?:boolean}) {
+  const l = language(locale);
+  return <div className="service-list">{(compact ? services.slice(0,3) : services).map((service,index) => {
+    const Icon = serviceIcons[index];
+    return <article key={service.id} id={service.id}><Icon size={24}/><div><h3>{service.name[locale]}</h3><p>{service.intro[locale]}</p>
+      {!compact && <ul className="chips">{service.items[locale].split(';').map(item => <li key={item}>{item}</li>)}</ul>}</div>
+      <Link className={compact ? 'icon service-link' : 'button secondary service-link'} aria-label={service.name[locale]} href={compact ? href(locale,'services') + '#' + service.id : href(locale,'contact')}><ArrowUpRight size={18}/>{!compact && l('Start an inquiry','ابدأ طلب مشروع')}</Link>
+    </article>;
+  })}</div>;
+}
+
+function Process({locale}: {locale:Locale}) {
+  const l = language(locale);
+  return <section className="section"><SectionTitle title={l('How I work','كيف أعمل')}/><ol className="process">{processSteps.map(([title,description],index) => <li key={title.en}><span className="micro">{String(index + 1).padStart(2,'0')}</span><div><h3>{title[locale]}</h3><p>{description[locale]}</p></div></li>)}</ol></section>;
+}
+
+function Cta({locale}: {locale:Locale}) {
+  const l = language(locale);
+  return <section className="cta"><div><p className="eyebrow">{l('PROJECT INQUIRIES','طلبات المشاريع')}</p><h2>{l('Let’s build something great.','لنبنِ شيئًا مميزًا.')}</h2><p>{l('Tell me what you’re working on and where you’d like to take it.','أخبرني عن مشروعك وإلى أين تريد الوصول به.')}</p></div><Link className="button primary" href={href(locale,'contact')}>{l('Let’s work together','لنعمل معًا')} <ArrowUpRight size={18}/></Link></section>;
+}
+
+export function Home({locale}: {locale:Locale}) {
+  const l = language(locale);
+  return <>
+    <section className="hero"><div className="hero-grid"/><div className="shell hero-inner">
+      <p className="eyebrow">{l('HELLO, I’M','مرحبًا، أنا')}</p>
+      <Portrait locale={locale}/>
+      <h1>{site.name[locale]}<span>.</span></h1>
+      <p className="hero-title">{site.title[locale]}</p>
+      <p className="hero-description">{site.introduction[locale]}</p>
+      {site.availability && <p className="availability">{l('Available for freelance projects','متاح للعمل على مشاريع مستقلة')}</p>}
+      <div className="hero-actions"><a className="button primary" href="#work">{l('Explore my work','استكشف أعمالي')} <ArrowDown size={17}/></a><Link className="button secondary" href={href(locale,'contact')}>{l('Let’s work together','لنعمل معًا')}</Link><Link className="button quiet" href={href(locale,'resume')}>{l('Show CV','عرض السيرة الذاتية')} <ArrowUpRight size={16}/></Link></div>
+      <Socials locale={locale}/>
+      <Stats locale={locale}/>
+    </div></section>
+    <div className="shell">
+      <section className="section home-work" id="work"><div className="section-heading"><SectionTitle eyebrow={l('PORTFOLIO','ملف الأعمال')} title={l('Selected work','أعمال مختارة')} description={l('Mobile apps, digital platforms, and software built for real-world use.','تطبيقات جوال ومنصات رقمية وبرمجيات لحالات استخدام واقعية.')}/><Link className="button secondary" href={href(locale,'projects')}>{l('All projects','كل المشاريع')} <ArrowUpRight size={16}/></Link></div><ProjectGrid locale={locale} projects={publicProjects.filter(project=>project.featured)}/></section>
+      <section className="section"><div className="section-heading"><SectionTitle eyebrow={l('SERVICES','الخدمات')} title={l('What I build','ما أعمل على بنائه')}/><Link href={href(locale,'services')} className="button secondary">{l('View services','عرض الخدمات')}</Link></div><ServiceList locale={locale} compact/></section>
+      {testimonials.length > 0 && <section className="section"><SectionTitle title={l('Client feedback','آراء العملاء')}/><div className="testimonials">{testimonials.map(item => <figure key={item.client + item.project}><blockquote>{item.review[locale]}</blockquote><figcaption>{item.photo && <Image src={item.photo} alt="" width={40} height={40}/>} {item.client} · {item.project}{item.country && ' · ' + item.country[locale]}{item.rating && ' · ' + item.rating + '/5'}{item.source && <a href={item.source}>{l('Read review','قراءة التقييم')}</a>}</figcaption></figure>)}</div></section>}
+      <Cta locale={locale}/>
+    </div>
+  </>;
+}
+
+function Timeline({locale}: {locale:Locale}) {
+  return <div className="timeline">{experience.map(event => <article key={event.period.en}><span className="micro">{event.period[locale]}</span><h3>{event.title[locale]}</h3><p>{event.detail[locale]}</p></article>)}</div>;
+}
+
+function Skills({locale}: {locale:Locale}) {
+  const l = language(locale);
+  const icons = [Smartphone,Database,Workflow,Code2,Boxes];
+  return <section className="section"><SectionTitle title={l('Technical skills','المهارات التقنية')}/><div className="skill-list">{skills.map((skill,index) => {
+    const Icon = icons[index];
+    return <div key={skill.name.en}><h3><Icon size={18}/>{skill.name[locale]}</h3><ul className="chips">{skill.items.map(item => <li key={item} dir="ltr">{item}</li>)}</ul></div>;
+  })}</div></section>;
+}
+
+export function Interior({locale,page}: {locale:Locale;page:Exclude<Page,'home'>}) {
+  const l = language(locale);
+  return <div className="shell interior">
+    {page === 'projects' && <><Intro eyebrow={l('PORTFOLIO','ملف الأعمال')} title={l('Selected work','أعمال مختارة')} description={l('Explore mobile applications and software built for real-world use.','استكشف تطبيقات الجوال والبرمجيات المصممة لحالات استخدام واقعية.')}/><ProjectGrid locale={locale} projects={publicProjects}/><Cta locale={locale}/></>}
+    {page === 'about' && <><Intro eyebrow={pages.about[locale]} title={site.name[locale]} description={site.title[locale]}/>
+      <section className="about-layout"><Portrait locale={locale} large/><div className="prose">{biography.map(para=><p key={para.en}>{para[locale]}</p>)}<p>{l('My engineering background shapes how I approach product work: start with the problem, understand the tradeoffs, and build for the people who will use it.','تؤثر خلفيتي الهندسية في طريقتي لتطوير المنتجات: أبدأ بالمشكلة، وأفهم المفاضلات، وأبني لمن سيستخدم المنتج.')}</p><p>{l('I work on freelance, remote, and contract projects in Egypt, Saudi Arabia, the UAE, and internationally.','أعمل على مشاريع مستقلة وعن بُعد وبعقود في مصر والسعودية والإمارات وأسواق دولية.')}</p></div></section>
+      <section className="section prose"><SectionTitle title={l('Development philosophy','فلسفتي في التطوير')}/><p>{l('I start by understanding the problem. Clean architecture, practical engineering, and intuitive interfaces help me build products people can rely on and teams can keep improving.','أبدأ بفهم المشكلة. تساعدني الهندسة العملية والبنية النظيفة والواجهات الواضحة على بناء منتجات يعتمد عليها المستخدمون ويطوّرها الفريق باستمرار.')}</p><p>{l('My goal is to take more products from their earliest requirements through release and ongoing improvement.','هدفي تطوير المزيد من المنتجات بدءًا من المتطلبات الأولى وصولًا إلى الإطلاق والتحسين المستمر.')}</p></section><Skills locale={locale}/><Timeline locale={locale}/><Cta locale={locale}/></>}
+    {page === 'services' && <><Intro eyebrow={pages.services[locale]} title={l('From idea to release','من الفكرة إلى الإطلاق')} description={l('Development services for teams building mobile apps, backend systems, and automated workflows.','خدمات تطوير للفرق التي تبني تطبيقات الجوال والأنظمة الخلفية وسير العمل المؤتمت.')}/><ServiceList locale={locale}/><Process locale={locale}/><Cta locale={locale}/></>}
+    {page === 'experience' && <><Intro eyebrow={pages.experience[locale]} title={l('Experience & education','الخبرة والتعليم')} description={l('Mechatronics engineering, professional Flutter training, and software development across industries.','هندسة الميكاترونيات، وتدريب مهني في Flutter، وتطوير البرمجيات في قطاعات متعددة.')}/><Timeline locale={locale}/><Skills locale={locale}/></>}
+    {page === 'lab' && <><Intro eyebrow={l('EXPLORATIONS','استكشافات')} title={pages.lab[locale]} description={l('A space for experiments, developer tools, automation workflows, and ideas in progress.','مساحة للتجارب وأدوات المطورين وسير العمل المؤتمت والأفكار قيد التطوير.')}/><div className="lab-list">
+      {[
+        [Workflow,l('AI agents & n8n','الوكلاء الذكيون وn8n'),l('Exploring ways to connect AI features, notifications, and routine workflows.','استكشاف طرق ربط ميزات الذكاء الاصطناعي والإشعارات وسير العمل المتكرر.')],
+        [Cpu,l('BLE & IoT','البلوتوث منخفض الطاقة وإنترنت الأشياء'),l('Device communication and real-time data in mobile interfaces.','الاتصال بالأجهزة وعرض البيانات الفورية في واجهات الجوال.')],
+        [FlaskConical,l('Flutter experiments','تجارب Flutter'),l('Prototyping interactions, localization patterns, and mobile interfaces.','نمذجة التفاعلات وأنماط الترجمة وواجهات الجوال.')],
+        [Code2,l('Developer tools & open source','أدوات المطورين والمصدر المفتوح'),l('Utilities and productivity ideas for everyday development.','أدوات وأفكار إنتاجية لعمليات التطوير اليومية.')],
+      ].map(([Icon,title,body]) => { const LabIcon = Icon as typeof Workflow; return <article key={String(title)}><LabIcon size={24}/><h2>{String(title)}</h2><p>{String(body)}</p></article>;})}</div><Socials locale={locale} text/></>}
+    {page === 'contact' && <><Intro eyebrow={pages.contact[locale]} title={l('Let’s build something great.','لنبنِ شيئًا مميزًا.')} description={l('Have an idea for an app, digital platform, or automation? Tell me what you’d like to build.','هل لديك فكرة لتطبيق أو منصة رقمية أو حل للأتمتة؟ أخبرني بما ترغب في بنائه.')}/><div className="contact-layout"><aside><h2>{l('Direct contact','التواصل المباشر')}</h2><Socials locale={locale} text/></aside><InquiryForm locale={locale} enabled={process.env.GITHUB_PAGES_BUILD !== '1' && Boolean(deliveryConfig())}/></div></>}
+    {page === 'resume' && <div className="resume">
+      <Intro eyebrow={pages.resume[locale]} title={site.name[locale]} description={site.title[locale]}/>
+      <div className="resume-actions no-print"><PrintButton locale={locale}/>{site.cv && <a className="button quiet" href={publicPath(site.cv)} download><ArrowDownToLine size={17}/>{l('Download CV','تنزيل السيرة الذاتية')}</a>}</div>
+      <p>{l('Languages: Arabic and English','اللغات: العربية والإنجليزية')}</p>
+      <Socials locale={locale} text/>
+      <section className="section prose">
+        <SectionTitle title={l('Professional summary','الملخص المهني')}/>
+        <p>{l('Software developer with approximately four years of experience and a background in mechatronics engineering. I build cross-platform mobile apps with Flutter and Dart, integrate backend services and automation, and take products from requirements through testing and deployment.', 'مطور برمجيات بخبرة تقارب أربع سنوات وخلفية في هندسة الميكاترونيات. أطوّر تطبيقات جوال متعددة المنصات باستخدام Flutter وDart، وأدمج الخدمات الخلفية والأتمتة، وأتابع تطوير المنتجات من تحديد المتطلبات حتى الاختبار والنشر.')}</p>
+      </section>
+      <Skills locale={locale}/>
+      <section className="section">
+        <SectionTitle title={l('Selected projects','مشاريع مختارة')}/>
+        <ul>{publicProjects.map(project=><li key={project.id}><strong>{project.name[locale]}</strong> · {project.description[locale]}</li>)}</ul>
+      </section>
+      <section className="section">
+        <SectionTitle title={l('Experience & education','الخبرة والتعليم')}/>
+        <Timeline locale={locale}/>
+      </section>
+    </div>}
+  </div>;
+}
+
+export function CaseStudy({locale,project}: {locale:Locale;project:Project}) {
+  const l = language(locale);
+  const sections = [
+    [l('Overview','نظرة عامة'),project.overview], [l('Problem & objectives','المشكلة والأهداف'),project.problem],
+    [l('Solution & implementation','الحل والتنفيذ'),project.solution], [l('Technical architecture','البنية التقنية'),project.architecture],
+    [l('Development challenges','تحديات التطوير'),project.challenges], [l('Results','النتائج'),project.results],
+  ] as const;
+  return <article className="shell interior case-study">
+    <nav className="breadcrumbs" aria-label={l('Breadcrumbs','مسار التنقل')}><Link href={href(locale,'projects')}>{pages.projects[locale]}</Link><span>/</span><span>{project.name[locale]}</span></nav>
+    <div className="case-heading"><ProjectIcon project={project} size={72}/><Intro eyebrow={project.category[locale]} title={project.name[locale]} description={project.description[locale]}/></div>
+    <div className="case-meta tags">{project.status && <span>{statuses[project.status][locale]}</span>}{project.platforms.map(item=><span key={item}>{item}</span>)}{project.year && <span>{project.year}</span>}</div>
+    <div className="store-actions">{project.googlePlayUrl && <a className="store" href={project.googlePlayUrl}><Play size={25}/><span><small>{l('GET IT ON','متاح على')}</small>Google Play</span></a>}{project.appStoreUrl && <a className="store" href={project.appStoreUrl}><Smartphone size={25}/><span><small>{l('DOWNLOAD ON THE','تنزيل من')}</small>App Store</span></a>}
+    {([['Website',project.websiteUrl],['GitHub',project.githubUrl],['Demo',project.demoUrl]] as const).map(([name,url])=>url && <a className="button secondary" key={name} href={url}>{name}</a>)}</div>
+    <Artwork project={project} locale={locale} full/>
+    {project.screenshots.length > 0 && <Gallery project={project} locale={locale}/>}
+    <div className="case-content"><div className="prose">{sections.map(([title,copy])=>copy && <section key={title}><h2>{title}</h2><p>{copy[locale]}</p></section>)}</div><aside>
+      {project.features.length > 0 && <section><h2>{l('Key features','الميزات الرئيسية')}</h2><ul>{project.features.map(feature=><li key={feature.en}>{feature[locale]}</li>)}</ul></section>}
+      {project.technologies.length > 0 && <section><h2>{l('Technology','التقنيات')}</h2><ul className="chips">{project.technologies.map(item=><li key={item} dir="ltr">{item}</li>)}</ul></section>}
+    </aside></div>
+    <section className="section"><SectionTitle title={l('Related projects','مشاريع ذات صلة')}/><div className="project-grid">{publicProjects.filter(other=>other.id!==project.id).slice(0,2).map(other=><ProjectCard key={other.id} project={other} locale={locale}/>)}</div></section><Cta locale={locale}/>
+  </article>;
+}
+
+export function Footer({locale}: {locale:Locale}) {
+  const l=language(locale);
+  return <footer className="footer">
+    <div className="shell">
+      <div className="footer-main">
+        <div>
+          <Wordmark locale={locale} showPortrait/>
+          <p dir={locale === 'ar' ? 'rtl' : 'ltr'}>{site.title[locale]}</p>
+          <Socials locale={locale}/>
+        </div>
+        <nav dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={l('Footer navigation','روابط التذييل')}>
+          {(['projects','about','services','experience','lab','contact','resume'] as const).map(page =>
+            <Link key={page} href={href(locale,page)}>{pages[page][locale]}</Link>
+          )}
+        </nav>
+      </div>
+      <div className="footer-bottom">
+        <Preferences locale={locale}/>
+        <small>© {new Date().getFullYear()} {site.name[locale]}. {l('All rights reserved.','جميع الحقوق محفوظة.')}</small>
+      </div>
+    </div>
+    <ScrollToTop locale={locale}/>
+  </footer>;
+}
