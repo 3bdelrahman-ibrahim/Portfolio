@@ -35,7 +35,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   if (!isLocale(locale)) notFound();
   const {page,project} = route(segments);
   const title = page === 'home'
-    ? t('Abdelrahman Ibrahim | Flutter & Mobile App Developer in Egypt','عبدالرحمن إبراهيم | مطور تطبيقات Flutter في مصر')[locale]
+    ? t('Abdelrahman Ibrahim','عبدالرحمن إبراهيم')[locale]
     : (project?.name[locale] || pages[page][locale]) + ' — ' + site.name[locale];
   const description = project?.description[locale] || descriptions[page][locale];
   const canonical = pageUrl(locale,page,project?.slug);
