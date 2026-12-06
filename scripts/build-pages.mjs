@@ -31,7 +31,17 @@ await writeFile('out/index.html', `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0;url=./en/">
+  <script>
+    let savedLocale;
+    try {
+      savedLocale = document.cookie.match(/(?:^|; )portfolio-locale=(ar|en)(?:;|$)/)?.[1];
+    } catch {}
+    const deviceLocale = (navigator.languages?.length ? navigator.languages : [navigator.language])
+      .map(language => language?.toLowerCase().split('-')[0])
+      .find(language => language === 'ar' || language === 'en');
+    location.replace('./' + (savedLocale || deviceLocale || 'en') + '/' + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=./en/"></noscript>
   <title>Abdelrahman Ibrahim | Flutter &amp; Software Developer</title>
   <meta name="description" content="Abdelrahman Ibrahim is a Flutter and software developer in Cairo, Egypt. Explore his mobile apps, backend development, and AI automation projects.">
   <link rel="canonical" href="${portfolioUrl}">
@@ -43,7 +53,7 @@ await writeFile('out/index.html', `<!doctype html>
   <meta property="og:image:alt" content="Abdelrahman Ibrahim">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${socialImageUrl}">
-  <style>html { background: #0b0f19; }</style>
+  <style>@media (prefers-color-scheme: dark) { html { background: #0b0f19; } }</style>
   ${verification ? `<meta name="google-site-verification" content="${verification}">` : ''}
 </head>
 <body></body>

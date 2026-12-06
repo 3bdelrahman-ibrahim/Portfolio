@@ -15,7 +15,7 @@ export default async function Layout({children,params}: LayoutProps<'/[locale]'>
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   return <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={GeistSans.variable + ' ' + GeistMono.variable} suppressHydrationWarning>
-    <head>{/* Load the stored theme before paint to avoid a flash on navigation. */}
+    <head>{/* Apply the theme before paint to avoid a flash on navigation. */}
       {/* eslint-disable-next-line @next/next/no-sync-scripts */}
       <script src={publicPath('/theme.js')}/>
     </head>

@@ -6,7 +6,7 @@ const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
 
-  pageExtensions: ['server.ts', 'tsx', 'ts', 'jsx', 'js'],
+  pageExtensions: staticPages ? ['tsx', 'ts', 'jsx', 'js'] : ['server.ts', 'tsx', 'ts', 'jsx', 'js'],
 
   ...(staticPages
     ? {
@@ -20,11 +20,6 @@ const config: NextConfig = {
     : {
         async redirects() {
           return [
-            {
-              source: '/',
-              destination: '/en',
-              permanent: false,
-            },
             ...[
               'about',
               'projects',

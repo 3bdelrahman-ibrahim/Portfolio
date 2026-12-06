@@ -25,7 +25,9 @@ export function Preferences({ locale }: { locale: Locale }) {
     try { localStorage.setItem('portfolio-theme', theme); } catch {}
   }
   return <div className="preferences">
-    <a className="icon language" href={publicPath(path.replace(/^\/(en|ar)(?=\/|$)/, '/' + other))} hrefLang={other} aria-label={locale === 'en' ? 'Switch to Arabic' : 'التبديل إلى الإنجليزية'}>
+    <a className="icon language" href={publicPath(path.replace(/^\/(en|ar)(?=\/|$)/, '/' + other))} onClick={() => {
+      document.cookie = 'portfolio-locale=' + other + '; Path=' + publicPath('/') + '; Max-Age=31536000; SameSite=Lax';
+    }} hrefLang={other} aria-label={locale === 'en' ? 'Switch to Arabic' : 'التبديل إلى الإنجليزية'}>
       <Languages size={17} aria-hidden="true"/>
     </a>
     <button className="icon theme" type="button" onClick={toggle} aria-label={locale === 'en' ? 'Switch color theme' : 'تغيير المظهر'}><Sun className="sun" size={17}/><Moon className="moon" size={17}/></button>
