@@ -32,6 +32,7 @@ export const projects: Project[] = [
     platforms: ['Android', 'iOS'], technologies: ['Flutter', 'Dart'], featured: true, published: true,
     features: [t('Quran and daily Azkar', 'القرآن والأذكار اليومية'), t('Prayer times and Qibla', 'مواقيت الصلاة واتجاه القبلة'), t('Digital Tasbih', 'مسبحة رقمية')],
     coverImage: '/images/salam-space/cover.webp',
+    icon: '/images/salam-space/icon.webp', screenshots: screenshots('salam-space'),
     googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.arab.salamspace', appStoreUrl: 'https://apps.apple.com/app/id6746654497', identifiers: { android: 'com.arab.salamspace', ios: '6746654497' },
   }),
   entry(2, {
