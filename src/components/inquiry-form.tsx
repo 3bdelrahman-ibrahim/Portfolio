@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Send } from 'lucide-react';
 import { inquiry, messageMaxLength } from '../lib/inquiry';
-import { type Locale } from '../data/site';
+import { site, type Locale } from '../data/site';
 
 export function InquiryForm({locale,endpoint}: {locale:Locale; endpoint?:string}) {
   const ar = locale === 'ar';
@@ -14,10 +14,21 @@ export function InquiryForm({locale,endpoint}: {locale:Locale; endpoint?:string}
   const submitButton = useRef<HTMLButtonElement>(null);
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!endpoint) return;
     const form = event.currentTarget;
     const result = inquiry.safeParse(Object.fromEntries(new FormData(form)));
     if (!result.success) { setMessage(l('Check the required fields and enter a message.','تحقق من الحقول المطلوبة واكتب رسالتك.')); return; }
+    if (!endpoint) {
+      const { name, email, phone, message } = result.data;
+      const details = [l('Name', 'الاسم') + ': ' + name];
+      if (email) details.push(l('Email', 'البريد الإلكتروني') + ': ' + email);
+      if (phone) details.push(l('Phone', 'الهاتف') + ': ' + phone);
+      const subject = l('Portfolio project inquiry', 'استفسار عن مشروع');
+      const draft = [...details, '', message].join('\r\n');
+      const query = new URLSearchParams({ subject, body: draft }).toString().replace(/\+/g, '%20');
+      setMessage('');
+      window.location.href = `mailto:${site.email}?${query}`;
+      return;
+    }
     setBusy(true);
     setMessage('');
     try {
@@ -40,8 +51,8 @@ export function InquiryForm({locale,endpoint}: {locale:Locale; endpoint?:string}
       </div>
       <label>{l('Send message','أرسل رسالة')}<textarea name="message" rows={6} maxLength={messageMaxLength} required/></label>
       <label className="trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off"/></label>
-      {!endpoint && <p>{l('Message delivery is unavailable on this version of the site.','إرسال الرسائل غير متاح في هذه النسخة من الموقع.')}</p>}
-      <button ref={submitButton} className="button primary" disabled={busy || !endpoint} type="submit"><Send size={16}/>{busy ? l('Sending…','جارٍ الإرسال…') : l('Send message','إرسال الرسالة')}</button>
+      {!endpoint && <p>{l('Open a draft in your email app, or email me directly at','افتح مسودة في تطبيق البريد الإلكتروني، أو راسلني مباشرة على')} <a href={`mailto:${site.email}`} dir="ltr">{site.email}</a>.</p>}
+      <button ref={submitButton} className="button primary" disabled={busy} type="submit"><Send size={16}/>{endpoint ? (busy ? l('Sending…','جارٍ الإرسال…') : l('Send message','إرسال الرسالة')) : l('Open email draft','افتح مسودة البريد')}</button>
       <p className="form-error" role="status">{message}</p>
     </form>
     <dialog
