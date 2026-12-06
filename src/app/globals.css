@@ -93,8 +93,10 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .hero h1 {font-size:clamp(2.45rem,6vw,5.25rem);letter-spacing:-.073em}
 .hero-title {font-size:clamp(1.15rem,2.4vw,1.65rem);color:var(--text);margin-block:10px 8px;font-weight:500;letter-spacing:-.025em}
 .hero-description {max-width:570px;font-size:1rem;text-wrap:pretty;margin-inline:auto}
-.hero-actions,.socials {display:flex;align-items:center;flex-wrap:wrap;gap:9px}
-.hero-actions {justify-content:center;margin-block:24px 15px}
+.hero-actions,.hero-main-actions,.socials {display:flex;align-items:center;gap:9px}
+.hero-main-actions,.socials {flex-wrap:wrap}
+.hero-main-actions {justify-content:center}
+.hero-actions {flex-direction:column;margin-block:24px 15px}
 .socials .icon {width:44px;min-height:44px}
 .social-mark {width:17px;height:17px;flex:none;background:currentColor;mask-position:center;mask-repeat:no-repeat;mask-size:contain}
 .social-mark[data-brand="github"] {background:#b393fc}

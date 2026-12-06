@@ -86,7 +86,13 @@ export function Home({locale}: {locale:Locale}) {
       <p className="hero-title">{site.title[locale]}</p>
       <p className="hero-description">{site.introduction[locale]}</p>
       {site.availability && <p className="availability">{l('Available for freelance projects','متاح للعمل على مشاريع مستقلة')}</p>}
-      <div className="hero-actions"><a className="button primary" href="#work">{l('Explore my work','استكشف أعمالي')} <ArrowDown size={17}/></a><Link className="button secondary" href={href(locale,'contact')}>{l('Let’s work together','لنعمل معًا')}</Link><Link className="button quiet" href={href(locale,'resume')}>{l('Show CV','عرض السيرة الذاتية')} <ArrowUpRight size={16}/></Link></div>
+      <div className="hero-actions">
+        <div className="hero-main-actions">
+          <a className="button primary" href="#work">{l('Explore my work','استكشف أعمالي')} <ArrowDown size={17}/></a>
+          <Link className="button secondary" href={href(locale,'contact')}>{l('Let’s work together','لنعمل معًا')}</Link>
+        </div>
+        <Link className="button quiet" href={href(locale,'resume')}>{l('Show CV','عرض السيرة الذاتية')} <ArrowUpRight size={16}/></Link>
+      </div>
       <Socials locale={locale}/>
       <Stats locale={locale}/>
     </div></section>
