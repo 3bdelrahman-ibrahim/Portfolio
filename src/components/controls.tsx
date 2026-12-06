@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUp, ArrowUpRight, Languages, Menu, Moon, Sun, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Languages, Menu, Moon, Sun, X, ChevronLeft, ChevronRight, ImageIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Image from 'next/image';
@@ -89,7 +89,7 @@ export function Header({ locale }: { locale: Locale }) {
 }
 
 export function ProjectIcon({ project }: { project: Project }) {
-  if (!project.icon) return null;
+  if (!project.icon) return <span className="app-icon app-icon-placeholder" aria-hidden="true"><ImageIcon size={24}/></span>;
   return <span className="app-icon" aria-hidden="true" style={{ backgroundImage: `url("${publicPath(project.icon)}")` }}/>;
 }
 

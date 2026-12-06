@@ -161,6 +161,7 @@ dialog::backdrop {background:var(--dialog-scrim)}
   flex:none;width:48px;height:48px;border-radius:12px;
   background-position:center;background-repeat:no-repeat;background-size:cover;
 }
+.app-icon-placeholder {display:grid;place-items:center;background:var(--elevated);border:1px solid var(--line);color:var(--sub)}
 .case-heading>.app-icon {width:72px;height:72px}
 .tags,.chips {display:flex;gap:6px 8px;flex-wrap:wrap}
 .tags span,.chips li {list-style:none;background:var(--elevated);border:1px solid var(--line);border-radius:6px;padding:2px 9px;color:var(--sub);font-size:.83rem}
