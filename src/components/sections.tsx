@@ -176,7 +176,7 @@ export function CaseStudy({locale,project}: {locale:Locale;project:Project}) {
   const related = publicProjects.filter(other=>other.id!==project.id).slice(0,2);
   return <article className="shell interior case-study">
     <nav className="breadcrumbs" aria-label={l('Breadcrumbs','مسار التنقل')}><Link href={href(locale,'projects')}>{pages.projects[locale]}</Link><span>/</span><span aria-current="page">{project.name[locale]}</span></nav>
-    <div className="case-heading"><ProjectIcon project={project} size={72}/><Intro eyebrow={project.category[locale]} title={project.name[locale]} description={project.description[locale]}/></div>
+    <div className="case-heading"><ProjectIcon project={project}/><Intro eyebrow={project.category[locale]} title={project.name[locale]} description={project.description[locale]}/></div>
     <div className="case-meta tags">{project.status && <span>{statuses[project.status][locale]}</span>}{project.platforms.map(item=><span key={item}>{item}</span>)}{project.year && <span>{project.year}</span>}</div>
     <div className="store-actions">
       {project.googlePlayUrl && <a className="store" href={project.googlePlayUrl}>

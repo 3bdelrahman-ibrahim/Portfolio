@@ -88,11 +88,9 @@ export function Header({ locale }: { locale: Locale }) {
   </div></header>;
 }
 
-export function ProjectIcon({ project, size = 48 }: { project: Project; size?: number }) {
+export function ProjectIcon({ project }: { project: Project }) {
   if (!project.icon) return null;
-  return <span className={'app-icon ' + project.slug}>
-    <Image src={publicPath(project.icon)} alt="" width={size} height={size}/>
-  </span>;
+  return <span className="app-icon" aria-hidden="true" style={{ backgroundImage: `url("${publicPath(project.icon)}")` }}/>;
 }
 
 export function Artwork({ project, locale, full = false }: { project: Project; locale: Locale; full?: boolean }) {
