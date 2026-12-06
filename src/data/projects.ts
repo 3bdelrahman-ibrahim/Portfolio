@@ -51,7 +51,7 @@ export const projects: Project[] = [
     description: t('An AI-powered school attendance management system', 'نظام إدارة الحضور المدرسي بالذكاء الاصطناعي'),
     platforms: ['iOS'], featured: true, published: true,
     features: [t('QR attendance check-in', 'تسجيل الحضور برمز QR'), t('Class attendance reports', 'تقارير حضور الفصول')],
-    coverImage: '/images/school/cover.webp', screenshots: screenshots('school'),
+    coverImage: '/images/school/cover.webp', icon: '/images/school/icon.svg', screenshots: screenshots('school'),
     appStoreUrl: 'https://apps.apple.com/app/id6748784700',
   }),
   entry(4, {
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     description: t('A complete platform for ordering food from nearby restaurants and having it delivered', 'منصة متكاملة لطلب الطعام وتوصيله من المطاعم القريبة'),
     platforms: ['iOS'], featured: true, published: true,
     features: [t('Explore nearby restaurants and menus', 'استكشاف المطاعم القريبة وقوائمها'), t('Track your delivery', 'متابعة توصيل الطلب')],
-    coverImage: '/images/akl-mantqaty/cover.webp', screenshots: screenshots('akl-mantqaty'),
+    coverImage: '/images/akl-mantqaty/cover.webp', icon: '/images/akl-mantqaty/icon.svg', screenshots: screenshots('akl-mantqaty'),
     appStoreUrl: 'https://apps.apple.com/app/id6748784700',
   }),
 ];
