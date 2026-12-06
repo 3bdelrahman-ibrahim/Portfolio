@@ -11,8 +11,7 @@ try {
   page.on('pageerror',error=>errors.push(error.message));
   page.on('console',message=>{if (message.type()==='error') errors.push(message.text());});
   const paths = ['', '/projects','/about','/services','/experience','/lab','/contact','/resume',
-    '/projects/salam-space','/projects/drive-now','/projects/fahs-elriadah',
-    '/projects/tranaqar','/projects/raqi-foods','/projects/fooddash','/projects/moulink'];
+    '/projects/salam-space','/projects/drive-now','/projects/school','/projects/akl-mantqaty'];
   for (const locale of ['en','ar']) {
     for (const path of paths) {
       const response = await page.goto(base + '/' + locale + path);
@@ -51,8 +50,10 @@ try {
   await page.waitForFunction(()=>scrollY === 0);
   assert.equal(await page.locator('main .socials').getByRole('link',{name:'Facebook'}).getAttribute('href'),'https://www.facebook.com/3bdelrahman.ibrahim');
   await page.goto(base + '/en/contact');
-  assert.deepEqual(await page.locator('.inquiry :is(input:not([name=website]), textarea, select)').evaluateAll(fields=>fields.map(field=>field.name)),['name','email','company','message']);
+  assert.deepEqual(await page.locator('.inquiry :is(input:not([name=website]), textarea, select)').evaluateAll(fields=>fields.map(field=>field.name)),['name','email','phone','message']);
   assert(await page.getByRole('textbox',{name:'Send message'}).isVisible());
+  assert.equal(await page.locator('.inquiry input[required]').count(),1);
+  assert.equal(await page.getByRole('heading',{name:'Direct contact'}).count(),0);
   await page.locator('header .wordmark:visible').click();
   await page.waitForURL('**/en#top');
   await page.waitForFunction(()=>scrollY === 0);
@@ -68,9 +69,9 @@ try {
   await page.getByRole('button',{name:'Web'}).click();
   assert(await page.getByText('No public projects in this category yet.').isVisible());
   await page.getByRole('button',{name:'Mobile Application',exact:true}).click();
-  assert.equal(await page.locator('.project-card').count(),7);
-  await page.locator('.project-card').filter({hasText:'Salam Space'}).click();
-  await page.waitForURL('**/en/projects/salam-space');
+  assert.equal(await page.locator('.project-card').count(),4);
+  await page.locator('.project-card').filter({hasText:'Drive Now'}).click();
+  await page.waitForURL('**/en/projects/drive-now');
   await page.getByRole('button',{name:'App screenshot 1'}).click();
   const gallery = page.getByRole('dialog',{name:'Screenshot gallery'});
   await page.keyboard.press('ArrowRight');
@@ -81,19 +82,19 @@ try {
   await menu.getByRole('button',{name:'Switch color theme'}).click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
   await menu.getByRole('link',{name:'Switch to Arabic'}).click();
-  await page.waitForURL('**/ar/projects/salam-space', {waitUntil:'load'});
+  await page.waitForURL('**/ar/projects/drive-now', {waitUntil:'load'});
   assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
   if (output) await page.screenshot({path:output + '/case-ar-light.png',fullPage:true});
   const request = page.request;
   const post = (data,origin=base) => request.post(base + '/api/contact',{data,headers:{origin}});
   assert.equal((await post({})).status(),400);
   assert.equal((await post({},'https://example.com')).status(),403);
-  const data = {name:'Verification User',email:'verification@example.com',company:'',message:'This is a local endpoint verification.',website:''};
+  const data = {name:'Verification User',message:'This is a local endpoint verification.',website:''};
   assert.equal((await post({...data,website:'example.com'})).status(),200);
   if (!process.env.VERIFY_LIVE_DELIVERY) assert.equal((await post(data)).status(),503);
   for (const path of ['/sitemap.xml','/robots.txt','/icon.png','/portfolio-social.jpg','/documents/abdelrahman-ibrahim-cv.pdf']) assert((await request.get(base + path)).ok(),path);
   assert.deepEqual(errors,[]);
-  console.log('Passed: 30 localized routes, 48 responsive checks, image decoding, keyboard navigation, mobile menu, filters, gallery, persistent theme, locale switching, contact API, and public assets.');
+  console.log('Passed: 24 localized routes, 48 responsive checks, image decoding, keyboard navigation, mobile menu, filters, gallery, persistent theme, locale switching, contact API, and public assets.');
 } finally {
   await browser.close();
 }

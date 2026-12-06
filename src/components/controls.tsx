@@ -94,7 +94,7 @@ export function ProjectIcon({ project, size = 48 }: { project: Project; size?: n
 }
 
 export function Artwork({ project, locale, full = false }: { project: Project; locale: Locale; full?: boolean }) {
-  if (project.coverImage) return <div className={'artwork ' + project.slug}><Image src={publicPath(project.coverImage)} alt={project.name[locale]} fill sizes="(max-width: 760px) 95vw, 60vw"/></div>;
+  if (project.coverImage) return <div className="artwork project-cover"><Image src={publicPath(project.coverImage)} alt={project.name[locale]} fill sizes="(max-width: 760px) 95vw, 60vw"/></div>;
   if (!project.screenshots.length) return null;
   return <div className={'artwork ' + project.slug} aria-hidden="true">
     {project.icon && <span className="artwork-watermark" style={{ backgroundImage: 'url("' + publicPath(project.icon) + '")' }}/>}

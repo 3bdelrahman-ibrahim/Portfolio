@@ -3,7 +3,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { publicProjects, statuses, type Project } from '../data/projects';
 import { biography, experience, href, pages, processSteps, publicPath, services, site, skills, testimonials, type Locale, type Page } from '../data/site';
-import { deliveryConfig } from '../lib/inquiry';
 import { Artwork, Gallery, Preferences, PrintButton, ProjectCard, ProjectGrid, ProjectIcon, ScrollToTop, Wordmark } from './controls';
 import { InquiryForm } from './inquiry-form';
 
@@ -58,12 +57,11 @@ function Stats({locale}: {locale:Locale}) {
 }
 
 function ServiceList({locale, compact=false}: {locale:Locale;compact?:boolean}) {
-  const l = language(locale);
   return <div className="service-list">{(compact ? services.slice(0,3) : services).map((service,index) => {
     const Icon = serviceIcons[index % serviceIcons.length];
     return <article key={service.id} id={service.id}><Icon size={24}/><div><h3>{service.name[locale]}</h3><p>{service.intro[locale]}</p>
       {!compact && <ul className="chips">{service.items[locale].split(/[;؛]/).map(item => item.trim()).filter(Boolean).map(item => <li key={item}>{item}</li>)}</ul>}</div>
-      <Link className={compact ? 'icon service-link' : 'button secondary service-link'} aria-label={compact ? service.name[locale] : undefined} href={compact ? href(locale,'services') + '#' + service.id : href(locale,'contact')}><ArrowUpRight size={18}/>{!compact && l('Start an inquiry','ابدأ طلب مشروع')}</Link>
+      {compact && <Link className="icon service-link" aria-label={service.name[locale]} href={href(locale,'services') + '#' + service.id}><ArrowUpRight size={18}/></Link>}
     </article>;
   })}</div>;
 }
@@ -145,7 +143,7 @@ export function Interior({locale,page}: {locale:Locale;page:Exclude<Page,'home'>
     {page === 'experience' && <><Intro eyebrow={pages.experience[locale]} title={l('Experience & education','الخبرة والتعليم')} description={l('Mechatronics engineering, professional Flutter training, and software development across industries.','هندسة الميكاترونيات، وتدريب مهني في Flutter، وتطوير البرمجيات في قطاعات متعددة.')}/><Timeline locale={locale}/><Skills locale={locale}/></>}
     {page === 'lab' && <><Intro eyebrow={l('EXPLORATIONS','استكشافات')} title={pages.lab[locale]} description={l('A space for experiments, developer tools, automation workflows, and ideas in progress.','مساحة للتجارب وأدوات المطورين وسير العمل المؤتمت والأفكار قيد التطوير.')}/><div className="lab-list">
       {labItems.map(({Icon,title,body}) => <article key={title.en}><Icon size={24}/><h2>{title[locale]}</h2><p>{body[locale]}</p></article>)}</div><Socials locale={locale} text/></>}
-    {page === 'contact' && <><Intro eyebrow={pages.contact[locale]} title={l('Let’s build something great.','لنبنِ شيئًا مميزًا.')} description={l('Have an idea for an app, digital platform, or automation? Tell me what you’d like to build.','هل لديك فكرة لتطبيق أو منصة رقمية أو حل للأتمتة؟ أخبرني بما ترغب في بنائه.')}/><div className="contact-layout"><aside><h2>{l('Direct contact','التواصل المباشر')}</h2><Socials locale={locale} text/></aside><InquiryForm locale={locale} enabled={process.env.GITHUB_PAGES_BUILD !== '1' && Boolean(deliveryConfig())}/></div></>}
+    {page === 'contact' && <><Intro eyebrow={pages.contact[locale]} title={l('Let’s build something great.','لنبنِ شيئًا مميزًا.')} description={l('Have an idea for an app, digital platform, or automation? Tell me what you’d like to build.','هل لديك فكرة لتطبيق أو منصة رقمية أو حل للأتمتة؟ أخبرني بما ترغب في بنائه.')}/><InquiryForm locale={locale} enabled={process.env.GITHUB_PAGES_BUILD !== '1'}/></>}
     {page === 'resume' && <div className="resume">
       <Intro eyebrow={pages.resume[locale]} title={site.name[locale]} description={site.title[locale]}/>
       <div className="resume-actions no-print"><PrintButton locale={locale}/>{site.cv && <a className="button quiet" href={publicPath(site.cv)} download><ArrowDownToLine size={17}/>{l('Download CV','تنزيل السيرة الذاتية')}</a>}</div>

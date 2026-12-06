@@ -140,6 +140,7 @@ dialog::backdrop {background:var(--dialog-scrim)}
 :is(.artwork,.app-icon).fahs-elriadah {--app-background:radial-gradient(ellipse at 50% 100%,#555895,#20243c 75%)}
 :is(.artwork,.app-icon).tranaqar {--app-background:radial-gradient(ellipse at 50% 100%,#496b87,#233447 75%)}
 .artwork>img {object-fit:contain}
+.artwork.project-cover {height:auto;aspect-ratio:16/9}
 .artwork-watermark {
   position:absolute;z-index:-1;top:50%;right:clamp(-60px,-3vw,-22px);
   width:clamp(170px,54%,420px);aspect-ratio:1;
@@ -186,11 +187,11 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .page-intro {margin-block:0 29px}
 .page-intro h1 {font-size:clamp(2.5rem,6.5vw,5.4rem);text-wrap:balance}
 .lede {max-width:700px;margin-block-start:13px;font-size:clamp(1.04rem,1.6vw,1.25rem)}
-.about-layout,.case-content,.contact-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start}
+.about-layout,.case-content {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start}
 .large-portrait {width:min(100%,300px);height:auto;aspect-ratio:1}
 .prose {max-width:70ch}
 .prose :is(p,h2) {margin-block-end:16px}
-.prose h2,.case-content aside h2,.contact-layout h2,.gallery-section h2,.lab-list h2 {font-size:1.6rem}
+.prose h2,.case-content aside h2,.gallery-section h2,.lab-list h2 {font-size:1.6rem}
 .timeline {display:grid;gap:18px;margin-top:26px}
 .timeline article {border-inline-start:2px solid var(--line);padding-inline-start:20px}
 .timeline h3 {margin-top:5px}
@@ -202,7 +203,7 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .social-list {align-items:start;flex-direction:column}
 .social-list a {display:flex;gap:8px;align-items:center;min-height:44px;overflow-wrap:anywhere}
 .social-list a:hover {color:var(--blue)}
-.inquiry {border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:23px}
+.inquiry {max-width:760px;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:23px}
 .fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
 .inquiry label {display:grid;gap:6px;font-size:.91rem}
 .inquiry :is(input,select,textarea) {width:100%;min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 11px}
@@ -220,7 +221,8 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .case-heading {display:flex;gap:20px;align-items:center;margin-bottom:16px}
 .case-heading .page-intro {margin-bottom:0}
 .case-meta {margin-bottom:12px}
-.case-study>.artwork {height:clamp(250px,39vw,510px);border-radius:20px}
+.case-study>.artwork {border-radius:20px}
+.case-study>.artwork:not(.project-cover) {height:clamp(250px,39vw,510px)}
 .case-study>.artwork .devices {max-width:825px;padding-top:35px}
 .store {display:flex;align-items:center;gap:10px;background:#111827;color:#fff;border:1px solid #536478;border-radius:9px;padding:5px 13px;font-size:1.05rem;line-height:1.15}
 .store small {display:block;font-size:.65rem}
@@ -284,7 +286,7 @@ dialog::backdrop {background:var(--dialog-scrim)}
   .stats small {font-size:.76rem}
   .section,.home-work {padding-block-start:44px}
   .section-heading {align-items:start;flex-direction:column;gap:12px}
-  .project-grid,.case-content,.about-layout,.contact-layout,.lab-list,.skill-list {grid-template-columns:1fr}
+  .project-grid,.case-content,.about-layout,.lab-list,.skill-list {grid-template-columns:1fr}
   .project-body {padding:16px}
   .artwork {height:clamp(210px,57vw,330px)}
   .footer-main {grid-template-columns:1fr}
