@@ -92,7 +92,7 @@ try {
   const data = {name:'Verification User',message:'This is a local endpoint verification.',website:''};
   assert.equal((await post({...data,website:'example.com'})).status(),200);
   if (!process.env.VERIFY_LIVE_DELIVERY) assert.equal((await post(data)).status(),503);
-  for (const path of ['/sitemap.xml','/robots.txt','/icon.png','/portfolio-social.jpg','/documents/abdelrahman-ibrahim-cv.pdf']) assert((await request.get(base + path)).ok(),path);
+  for (const path of ['/sitemap.xml','/robots.txt','/icon.png','/portfolio-social.jpeg','/documents/abdelrahman-ibrahim-cv.pdf']) assert((await request.get(base + path)).ok(),path);
   assert.deepEqual(errors,[]);
   console.log('Passed: 24 localized routes, 48 responsive checks, image decoding, keyboard navigation, mobile menu, filters, gallery, persistent theme, locale switching, contact API, and public assets.');
 } finally {

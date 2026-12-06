@@ -41,7 +41,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   const canonical = pageUrl(locale,page,project?.slug);
   const english = pageUrl('en',page,project?.slug);
   const arabic = pageUrl('ar',page,project?.slug);
-  const socialImage = {url:publicPath('/portfolio-social.jpg'),width:1610,height:692,alt:site.name[locale]};
+  const socialImage = {url:publicPath('/portfolio-social.jpeg'),width:1610,height:692,alt:site.name[locale]};
   return {metadataBase:new URL(site.origin),title,description,
     alternates:{canonical,languages:{en:english,ar:arabic,'x-default':english}},
     verification:process.env.GOOGLE_SITE_VERIFICATION ? {google:process.env.GOOGLE_SITE_VERIFICATION} : undefined,

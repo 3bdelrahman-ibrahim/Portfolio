@@ -26,7 +26,7 @@ await Promise.all(exportedFiles.filter(file => file.split('/').at(-1) === '.DS_S
   .map(file => unlink('out/' + file)));
 await writeFile('out/.nojekyll', '');
 const portfolioUrl = new URL(basePath + '/en/', origin).href;
-const socialImageUrl = new URL(basePath + '/portfolio-social.jpg', origin).href;
+const socialImageUrl = new URL(basePath + '/portfolio-social.jpeg', origin).href;
 await writeFile('out/index.html', `<!doctype html>
 <html lang="en">
 <head>
