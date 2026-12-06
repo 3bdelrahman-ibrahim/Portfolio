@@ -20,7 +20,7 @@ export const site = {
     { label: 'TikTok', href: 'https://www.tiktok.com/@3bdelrahman_ibrahim' },
     { label: 'Instagram', href: '' },
     { label: 'Mostaql', href: '' },
-    { label: 'WhatsApp', href: '' },
+    { label: 'WhatsApp', href: 'https://wa.me/201091602558' },
   ],
 };
 

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUp, ArrowUpRight, Menu, Moon, Sun, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Languages, Menu, Moon, Sun, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Image from 'next/image';
@@ -25,7 +25,9 @@ export function Preferences({ locale }: { locale: Locale }) {
     try { localStorage.setItem('portfolio-theme', theme); } catch {}
   }
   return <div className="preferences">
-    <a className="icon language" href={publicPath(path.replace(/^\/(en|ar)(?=\/|$)/, '/' + other))} hrefLang={other} lang={other} aria-label={locale === 'en' ? 'Switch to Arabic' : 'التبديل إلى الإنجليزية'}>{other === 'ar' ? 'ع' : 'EN'}</a>
+    <a className="icon language" href={publicPath(path.replace(/^\/(en|ar)(?=\/|$)/, '/' + other))} hrefLang={other} aria-label={locale === 'en' ? 'Switch to Arabic' : 'التبديل إلى الإنجليزية'}>
+      <Languages size={17} aria-hidden="true"/>
+    </a>
     <button className="icon theme" type="button" onClick={toggle} aria-label={locale === 'en' ? 'Switch color theme' : 'تغيير المظهر'}><Sun className="sun" size={17}/><Moon className="moon" size={17}/></button>
   </div>;
 }

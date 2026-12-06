@@ -35,18 +35,19 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   if (!isLocale(locale)) notFound();
   const {page,project} = route(segments);
   const title = page === 'home'
-    ? t('Abdelrahman Ibrahim','عبدالرحمن إبراهيم')[locale]
+    ? t('Abdelrahman Ibrahim | Flutter & Software Developer', 'عبدالرحمن إبراهيم | مطور برمجيات وتطبيقات Flutter')[locale]
     : (project?.name[locale] || pages[page][locale]) + ' — ' + site.name[locale];
   const description = project?.description[locale] || descriptions[page][locale];
   const canonical = pageUrl(locale,page,project?.slug);
   const english = pageUrl('en',page,project?.slug);
   const arabic = pageUrl('ar',page,project?.slug);
+  const socialImage = {url:publicPath('/portfolio-social.jpg'),width:1610,height:692,alt:site.name[locale]};
   return {metadataBase:new URL(site.origin),title,description,
     alternates:{canonical,languages:{en:english,ar:arabic,'x-default':english}},
     verification:process.env.GOOGLE_SITE_VERIFICATION ? {google:process.env.GOOGLE_SITE_VERIFICATION} : undefined,
     robots:process.env.SITE_URL ? {index:true,follow:true,googleBot:{'max-image-preview':'large'}} : {index:false,follow:false},
-    openGraph:{type:'website',siteName:site.name[locale],title,description,url:canonical,locale:locale==='ar'?'ar_EG':'en_US',alternateLocale:[locale==='ar'?'en_US':'ar_EG'],images:[{url:publicPath('/share.png'),width:1200,height:630,alt:site.name[locale]}]},
-    twitter:{card:'summary_large_image',title,description,images:[publicPath('/share.png')]},
+    openGraph:{type:'website',siteName:site.name[locale],title,description,url:canonical,locale:locale==='ar'?'ar_EG':'en_US',alternateLocale:[locale==='ar'?'en_US':'ar_EG'],images:[socialImage]},
+    twitter:{card:'summary_large_image',title,description,images:[socialImage]},
   };
 }
 

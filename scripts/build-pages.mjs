@@ -25,21 +25,27 @@ const exportedFiles = await readdir('out', { recursive: true });
 await Promise.all(exportedFiles.filter(file => file.split('/').at(-1) === '.DS_Store')
   .map(file => unlink('out/' + file)));
 await writeFile('out/.nojekyll', '');
+const portfolioUrl = new URL(basePath + '/en/', origin).href;
+const socialImageUrl = new URL(basePath + '/portfolio-social.jpg', origin).href;
 await writeFile('out/index.html', `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="refresh" content="0;url=./en/">
-  <title>Abdelrahman Ibrahim</title>
-  <meta name="description" content="Abdelrahman Ibrahim’s software development portfolio in English and Arabic.">
-  <link rel="canonical" href="./en/">
+  <title>Abdelrahman Ibrahim | Flutter &amp; Software Developer</title>
+  <meta name="description" content="Abdelrahman Ibrahim is a Flutter and software developer in Cairo, Egypt. Explore his mobile apps, backend development, and AI automation projects.">
+  <link rel="canonical" href="${portfolioUrl}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abdelrahman Ibrahim">
+  <meta property="og:description" content="Software Developer &amp; Digital Product Builder">
+  <meta property="og:url" content="${portfolioUrl}">
+  <meta property="og:image" content="${socialImageUrl}">
+  <meta property="og:image:alt" content="Abdelrahman Ibrahim">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${socialImageUrl}">
+  <style>html { background: #0b0f19; }</style>
   ${verification ? `<meta name="google-site-verification" content="${verification}">` : ''}
 </head>
-<body>
-  <h1>Abdelrahman Ibrahim</h1>
-  <p>Flutter and mobile app development portfolio.</p>
-  <a href="./en/" lang="en">English portfolio</a>
-  <a href="./ar/" lang="ar">ملف أعمال عبدالرحمن إبراهيم</a>
-</body>
+<body></body>
 </html>
 `);

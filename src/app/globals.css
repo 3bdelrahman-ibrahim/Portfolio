@@ -59,7 +59,6 @@ p {color:var(--sub)}
 .hire {margin-inline-start:6px;border-color:var(--blue);color:var(--blue)}
 .hire:hover {background:var(--hover)}
 .quiet {color:var(--sub)}
-.language {font-weight:650;font-size:.88rem}
 .theme .moon,.menu-trigger {display:none}
 [data-theme="light"] .theme .sun {display:none}
 [data-theme="light"] .theme .moon {display:block}
@@ -107,7 +106,7 @@ dialog::backdrop {background:var(--dialog-scrim)}
 [data-theme="light"] .social-mark[data-brand="linkedin"] {background:#0a66c2}
 [data-theme="light"] .social-mark[data-brand="facebook"] {background:#0866ff}
 [data-theme="light"] .social-mark[data-brand="whatsapp"] {background:#078342}
-.social-tiktok {background:#fff;padding:2px;border-radius:4px;object-fit:contain;flex:none}
+.social-tiktok {background:#161823;padding:2px;border-radius:4px;object-fit:contain;flex:none}
 .availability {margin-top:10px;color:var(--blue)}
 .stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin-block-start:37px;border:1px solid var(--line);background:var(--panel);border-radius:16px;text-align:start;overflow:hidden}
 .stats>div {display:flex;gap:12px;align-items:center;padding:17px 20px;min-width:0}

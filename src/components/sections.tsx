@@ -10,10 +10,13 @@ import { InquiryForm } from './inquiry-form';
 const language = (locale:Locale) => (en:string, ar:string) => locale === 'ar' ? ar : en;
 const serviceIcons = [Smartphone,Database,Workflow,Boxes,PanelsTopLeft];
 const skillIcons = [Smartphone,Database,Workflow,Code2,Boxes];
-const links = [...site.socials, {label:'Email',href:site.email && 'mailto:' + site.email}].filter(link=>link.href);
+const socialOrder = ['Facebook', 'LinkedIn', 'TikTok', 'WhatsApp'];
+const links = [
+  {label:'Email',href:site.email && 'mailto:' + site.email},
+  ...socialOrder.map(label => site.socials.find(link => link.label === label)),
+].filter(link => link !== undefined).filter(link => link.href !== '');
 const socialMarks: Record<string, string> = {
-  GitHub: 'github', LinkedIn: 'linkedin', Facebook: 'facebook',
-  Instagram: 'instagram', WhatsApp: 'whatsapp',
+  LinkedIn: 'linkedin', Facebook: 'facebook', WhatsApp: 'whatsapp',
 };
 
 function Socials({locale, text = false}: {locale:Locale; text?:boolean}) {
@@ -46,7 +49,7 @@ function SectionTitle({eyebrow,title,description}: {eyebrow?:string;title:string
 function Stats({locale}: {locale:Locale}) {
   const l = language(locale);
   const stats = [
-    [Code2,l('≈4 years','نحو ٤ سنوات'),l('Software development','تطوير البرمجيات')],
+    [Code2,l('+4 years','نحو ٤ سنوات'),l('Software development','تطوير البرمجيات')],
     [Smartphone,'Android & iOS',l('Cross-platform apps','تطبيقات متعددة المنصات')],
     [Boxes,l('End-to-end','من الفكرة إلى الإطلاق'),l('Product development','تطوير المنتجات')],
     [Languages,l('Arabic & English','العربية والإنجليزية'),l('Bilingual interfaces','واجهات ثنائية اللغة')],
@@ -97,9 +100,6 @@ export function Home({locale}: {locale:Locale}) {
             title={l('Selected work', 'أعمال مختارة')}
             description={l('Mobile applications, web applications, and AI automation built for real-world use.', 'تطبيقات الجوال والويب وحلول الذكاء الاصطناعي والأتمتة المصممة للاستخدام الفعلي.')}
           />
-          <Link className="button secondary" href={href(locale, 'projects')}>
-            {l('All projects', 'كل المشاريع')} <ArrowUpRight size={16}/>
-          </Link>
         </div>
         <ProjectGrid locale={locale} projects={publicProjects.filter(project => project.featured)}/>
         <div className="home-work-more">
