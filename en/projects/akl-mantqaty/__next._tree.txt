@@ -1,7 +1,7 @@
-:HL["/Portfolio/_next/static/chunks/17zo62uxpw07g.css","style"]
+:HL["/Portfolio/_next/static/chunks/3jh4v_gefv35p.css","style"]
 :HL["/Portfolio/_next/static/media/GeistMono_Variable.p.2vtemngyy8z-u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/Portfolio/_next/static/media/Geist_Variable-s.p.43azbxi7zpibd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"segments","t":"oc","k":"projects/akl-mantqaty","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":["api"]},"h":112,"c":"$Q2"}]]
-0:{"b":"OxXXF4sCSyd2w9VGaY45K","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"HuArl2f9e9LWPkzym0zT7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
