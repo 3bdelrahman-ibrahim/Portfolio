@@ -212,7 +212,8 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .inquiry .trap {position:absolute;inset-inline-start:-10000px;width:1px;height:1px;overflow:hidden}
 .form-error {color:#ff9b9b}
 [data-theme=light] .form-error {color:#9e2424}
-.success {color:var(--blue)}
+.inquiry-confirmation {width:min(400px,calc(100vw - 32px));max-width:none;padding:24px;text-align:center}
+.inquiry-confirmation p {margin-block:8px 20px;color:var(--sub)}
 .resume {max-width:900px;margin:auto}
 .resume-actions {display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
 .resume>p {margin-bottom:12px}

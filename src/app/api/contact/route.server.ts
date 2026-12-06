@@ -3,14 +3,33 @@ import { inquiry } from '../../../lib/inquiry';
 
 const limits = new Map<string,{ hits:number; until:number }>();
 const windowMs = 10 * 60 * 1000;
-const json = (status: number, code: string) => NextResponse.json({code}, {status});
+function allowedOrigin(request: Request) {
+  const requestUrl = new URL(request.url);
+  const host = request.headers.get('host') || requestUrl.host;
+  return new URL(process.env.CONTACT_ALLOWED_ORIGIN || process.env.SITE_URL || (requestUrl.protocol + '//' + host)).origin;
+}
+
+export function OPTIONS(request: Request) {
+  const origin = request.headers.get('origin');
+  if (origin !== allowedOrigin(request)) return new Response(null, { status: 403 });
+  return new Response(null, {
+    status: 204,
+    headers: {
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'POST',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      Vary: 'Origin',
+    },
+  });
+}
 
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');
-  const requestUrl = new URL(request.url);
-  const host = request.headers.get('host') || requestUrl.host;
-  const allowed = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : requestUrl.protocol + '//' + host;
-  if (!origin || origin !== allowed) return json(403,'origin');
+  if (origin !== allowedOrigin(request)) return NextResponse.json({ code: 'origin' }, { status: 403 });
+  const json = (status: number, code: string) => NextResponse.json({ code }, {
+    status,
+    headers: { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' },
+  });
   if (!request.headers.get('content-type')?.startsWith('application/json')) return json(415,'format');
   const ip = process.env.CONTACT_IP_HEADER ? request.headers.get(process.env.CONTACT_IP_HEADER)?.split(',')[0].trim() : undefined;
   const key = ip || 'shared';
@@ -54,10 +73,15 @@ export async function POST(request: Request) {
       }),
       signal: AbortSignal.timeout(10000),
     });
-    if (!delivery.ok) return json(502,'delivery');
+    if (!delivery.ok) {
+      console.error('Telegram delivery rejected', { status: delivery.status });
+      return json(502,'delivery');
+    }
     const receipt: { ok?: boolean } | null = await delivery.json().catch(() => null);
     return receipt?.ok === true ? json(200,'sent') : json(502,'delivery');
   } catch (error) {
-    return error instanceof SyntaxError ? json(400,'invalid') : json(502,'delivery');
+    if (error instanceof SyntaxError) return json(400,'invalid');
+    console.error('Telegram delivery request failed', { name: error instanceof Error ? error.name : 'UnknownError' });
+    return json(502,'delivery');
   }
 }
