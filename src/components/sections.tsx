@@ -147,8 +147,6 @@ export function Interior({locale,page}: {locale:Locale;page:Exclude<Page,'home'>
     {page === 'resume' && <div className="resume">
       <Intro eyebrow={pages.resume[locale]} title={site.name[locale]} description={site.title[locale]}/>
       <div className="resume-actions no-print"><PrintButton locale={locale}/>{site.cv && <a className="button quiet" href={publicPath(site.cv)} download><ArrowDownToLine size={17}/>{l('Download CV','تنزيل السيرة الذاتية')}</a>}</div>
-      <p>{l('Languages: Arabic and English','اللغات: العربية والإنجليزية')}</p>
-      <Socials locale={locale} text/>
       <section className="section prose">
         <SectionTitle title={l('Professional summary','الملخص المهني')}/>
         <p>{l('Software developer with approximately four years of experience and a background in mechatronics engineering. I build cross-platform mobile apps with Flutter and Dart, integrate backend services and automation, and take products from requirements through testing and deployment.', 'مطور برمجيات بخبرة تقارب أربع سنوات وخلفية في هندسة الميكاترونيات. أطوّر تطبيقات جوال متعددة المنصات باستخدام Flutter وDart، وأدمج الخدمات الخلفية والأتمتة، وأتابع تطوير المنتجات من تحديد المتطلبات حتى الاختبار والنشر.')}</p>

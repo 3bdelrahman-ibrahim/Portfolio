@@ -215,7 +215,6 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .inquiry-confirmation p {margin-block:8px 20px;color:var(--sub)}
 .resume {max-width:900px;margin:auto}
 .resume-actions {display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
-.resume>p {margin-bottom:12px}
 .breadcrumbs,.store-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--sub);margin-bottom:19px}
 .breadcrumbs a:hover {color:var(--blue)}
 .case-heading {display:flex;gap:20px;align-items:center;margin-bottom:16px}
