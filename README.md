@@ -14,6 +14,8 @@ https://3bdelrahman-ibrahim.github.io/Portfolio/redirect/fahs-elriadah.html
 
 Privacy:
 
+Rahim: https://3bdelrahman-ibrahim.github.io/Portfolio/privacy/rahim.html
+
 https://3bdelrahman-ibrahim.github.io/Portfolio/privacy/drive-now.html
 
 https://3bdelrahman-ibrahim.github.io/Portfolio/privacy/fahs-elriadah.html
