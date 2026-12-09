@@ -1,4 +1,5 @@
 User-Agent: *
-Disallow: /api/
+Allow: /
+Disallow: /Portfolio/api/
 
 Sitemap: https://3bdelrahman-ibrahim.github.io/Portfolio/sitemap.xml
