@@ -5,7 +5,7 @@ import { publicProjects } from '../../../data/projects';
 import { CaseStudy, Home, Interior } from '../../../components/sections';
 
 const descriptions = {
-  home:t('Abdelrahman Ibrahim is a Flutter developer in Cairo, Egypt. Explore his Android and iOS apps, backend development, and AI automation projects.','عبدالرحمن إبراهيم، مطور تطبيقات Flutter في القاهرة، مصر. استكشف تطبيقاته لأندرويد وآيفون ومشاريعه في تطوير الأنظمة الخلفية وأتمتة الذكاء الاصطناعي.'),
+  home:t(`${site.name.en} (${site.name.ar}) is a Flutter developer in Cairo, Egypt. Explore his mobile apps, backend development, and AI automation projects.`,`${site.name.ar}، مطور تطبيقات Flutter في القاهرة، مصر. استكشف تطبيقاته لأندرويد وآيفون ومشاريعه في تطوير الأنظمة الخلفية وأتمتة الذكاء الاصطناعي.`),
   projects:t('Explore mobile applications and software projects by Abdelrahman Ibrahim.','استكشف تطبيقات الجوال والمشاريع البرمجية لعبدالرحمن إبراهيم.'),
   about:t('Meet Abdelrahman Ibrahim and learn about his engineering background and development philosophy.','تعرّف على عبدالرحمن إبراهيم وخلفيته الهندسية وفلسفته في التطوير.'),
   services:t('Flutter development, backend systems, AI integration, and digital product development.','تطوير Flutter والأنظمة الخلفية ودمج الذكاء الاصطناعي وتطوير المنتجات الرقمية.'),
@@ -60,6 +60,10 @@ export default async function PortfolioPage({params}:Props) {
     operatingSystem:project.platforms.join(', '),installUrl:project.googlePlayUrl || project.appStoreUrl,
   } : page === 'home' || page === 'about' ? {
     '@context':'https://schema.org','@type':'ProfilePage',url:pageUrl(locale,page),inLanguage:locale,
+    isPartOf:{
+      '@type':'WebSite',name:site.name.en,alternateName:site.name.ar,
+      url:new URL(publicPath('/'),site.origin).href,inLanguage:['en','ar'],
+    },
     mainEntity:{
       '@type':'Person','@id':pageUrl('en')+'#abdelrahman-ibrahim',name:site.name[locale],
       alternateName:locale==='ar'?[site.name.en,'عبد الرحمن إبراهيم']:[site.name.ar,'عبد الرحمن إبراهيم','عبدالرحمن ابراهيم','Abdel Rahman Ibrahim'],

@@ -83,6 +83,7 @@ export function Home({locale}: {locale:Locale}) {
       <p className="eyebrow">{l('HELLO, I’M','مرحبًا، أنا')}</p>
       <Portrait locale={locale}/>
       <h1>{site.name[locale]}<span>.</span></h1>
+      {locale === 'en' && <p className="hero-arabic-name" lang="ar" dir="rtl">{site.name.ar}</p>}
       <p className="hero-title">{site.title[locale]}</p>
       <p className="hero-description">{site.introduction[locale]}</p>
       {site.availability && <p className="availability">{l('Available for freelance projects','متاح للعمل على مشاريع مستقلة')}</p>}
