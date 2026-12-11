@@ -1,22 +1,29 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
-import { isLocale, pages, pageUrl, publicPath, site, t, type Page } from '../../../data/site';
+import { href, isLocale, pages, pageUrl, publicPath, site, t, type Page } from '../../../data/site';
 import { publicProjects } from '../../../data/projects';
 import { CaseStudy, Home, Interior } from '../../../components/sections';
 
 const descriptions = {
-  home:t(`${site.name.en} (${site.name.ar}) is a Flutter developer in Cairo, Egypt. Explore his mobile apps, backend development, and AI automation projects.`,`${site.name.ar}، مطور تطبيقات Flutter في القاهرة، مصر. استكشف تطبيقاته لأندرويد وآيفون ومشاريعه في تطوير الأنظمة الخلفية وأتمتة الذكاء الاصطناعي.`),
+  home:t(`${site.name.en} (${site.name.ar}) is a Flutter developer. Explore his mobile apps, backend development, and AI automation projects.`,`${site.name.ar}، مطور تطبيقات Flutter. استكشف تطبيقاته لأندرويد وآيفون ومشاريعه في تطوير الأنظمة الخلفية وأتمتة الذكاء الاصطناعي.`),
   projects:t('Explore mobile applications and software projects by Abdelrahman Ibrahim.','استكشف تطبيقات الجوال والمشاريع البرمجية لعبدالرحمن إبراهيم.'),
-  about:t('Meet Abdelrahman Ibrahim and learn about his engineering background and development philosophy.','تعرّف على عبدالرحمن إبراهيم وخلفيته الهندسية وفلسفته في التطوير.'),
+  about:t('Meet Abdelrahman Ibrahim and explore his engineering background, development philosophy, and CV.','تعرّف على عبدالرحمن إبراهيم وخلفيته الهندسية وفلسفته في التطوير، واطّلع على سيرته الذاتية.'),
   services:t('Flutter development, backend systems, AI integration, and digital product development.','تطوير Flutter والأنظمة الخلفية ودمج الذكاء الاصطناعي وتطوير المنتجات الرقمية.'),
-  experience:t('Software development experience, engineering education, and Flutter training.','خبرة تطوير البرمجيات والتعليم الهندسي والتدريب على Flutter.'),
-  lab:t('Explore Flutter, IoT, automation, and developer tool ideas.','استكشف أفكار Flutter وإنترنت الأشياء والأتمتة وأدوات المطورين.'),
+  experience:t('Explore software development experience, engineering education, Flutter training, and experiments from The Lab.','استكشف خبرة تطوير البرمجيات والتعليم الهندسي والتدريب على Flutter وتجارب المختبر.'),
   contact:t('Get in touch with Abdelrahman Ibrahim to discuss your software project.','تواصل مع عبدالرحمن إبراهيم لمناقشة مشروعك البرمجي.'),
-  resume:t('View the CV of Abdelrahman Ibrahim, a Flutter and software developer.','السيرة المهنية لعبدالرحمن إبراهيم، مطور Flutter وبرمجيات.'),
 };
+
+const mergedRoutes = {
+  resume: 'about',
+  lab: 'experience',
+} as const;
 
 function route(segments: string[] = []) {
   if (segments.length === 0) return {page:'home' as const};
+  if (segments.length === 1 && Object.hasOwn(mergedRoutes, segments[0])) {
+    const section = segments[0] as keyof typeof mergedRoutes;
+    return {page:mergedRoutes[section], section};
+  }
   if (segments.length === 1 && segments[0] !== 'home' && Object.hasOwn(pages,segments[0])) return {page:segments[0] as Exclude<Page,'home'>};
   if (segments.length === 2 && segments[0] === 'projects') {
     const project = publicProjects.find(value=>value.slug===segments[1]);
@@ -26,7 +33,7 @@ function route(segments: string[] = []) {
 }
 
 export function generateStaticParams() {
-  return [{segments:[]},...Object.keys(pages).filter(page=>page!=='home').map(page=>({segments:[page]})),...publicProjects.map(project=>({segments:['projects',project.slug]}))];
+  return [{segments:[]},...[...Object.keys(pages), ...Object.keys(mergedRoutes)].filter(page=>page!=='home').map(page=>({segments:[page]})),...publicProjects.map(project=>({segments:['projects',project.slug]}))];
 }
 
 type Props = PageProps<'/[locale]/[[...segments]]'>;
@@ -54,7 +61,13 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
 export default async function PortfolioPage({params}:Props) {
   const {locale,segments} = await params;
   if (!isLocale(locale)) notFound();
-  const {page,project} = route(segments);
+  const {page,project,section} = route(segments);
+  if (section) {
+    const destination = href(locale,page);
+    if (process.env.GITHUB_PAGES_BUILD !== '1') permanentRedirect(destination + '#' + section);
+    const exportedDestination = publicPath(destination) + '/#' + section;
+    return <meta httpEquiv="refresh" content={'0;url=' + exportedDestination}/>;
+  }
   const schema = project && (project.googlePlayUrl || project.appStoreUrl) ? {
     '@context':'https://schema.org','@type':'SoftwareApplication',name:project.name[locale],description:project.description[locale],
     operatingSystem:project.platforms.join(', '),installUrl:project.googlePlayUrl || project.appStoreUrl,

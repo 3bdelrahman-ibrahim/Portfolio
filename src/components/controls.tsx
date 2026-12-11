@@ -9,8 +9,7 @@ import Image from 'next/image';
 import { href, pages, publicPath, type Locale, type Page } from '../data/site';
 import { categories, statuses, type Project } from '../data/projects';
 
-export const primary: Page[] = ['home', 'projects', 'about', 'services', 'contact'];
-export const secondary: Page[] = ['experience', 'lab', 'resume'];
+export const primary: Page[] = ['home', 'projects', 'about', 'services', 'experience', 'contact'];
 
 export function Wordmark({ locale, onClick, showPortrait = false }: { locale: Locale; onClick?: () => void; showPortrait?: boolean }) {
   return <a className="wordmark" href={publicPath(href(locale)) + '#top'} onClick={onClick} aria-label={pages.home[locale]} dir="ltr">{showPortrait && <Image className="wordmark-portrait" src={publicPath('/icon.png')} width={42} height={42} alt="" unoptimized/>}<b>abdelrahman<span>ibrahim<em>_</em></span></b></a>;
@@ -83,7 +82,7 @@ export function Header({ locale }: { locale: Locale }) {
     </div>
     <dialog ref={menu} className="mobile-menu" dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={locale === 'en' ? 'Navigation menu' : 'قائمة التنقل'}>
       <div className="menu-top"><Wordmark locale={locale} onClick={() => menu.current?.close()}/><div className="menu-actions"><Preferences locale={locale}/><button className="icon" onClick={() => menu.current?.close()} aria-label={locale === 'en' ? 'Close menu' : 'إغلاق القائمة'}><X size={20}/></button></div></div>
-      <nav>{render([...primary,...secondary])}</nav>
+      <nav>{render(primary)}</nav>
     </dialog>
   </div></header>;
 }

@@ -18,17 +18,16 @@ const socialMarks: Record<string, string> = {
   LinkedIn: 'linkedin', Facebook: 'facebook', WhatsApp: 'whatsapp',
 };
 
-function Socials({locale, text = false}: {locale:Locale; text?:boolean}) {
-  return <div className={'socials' + (text ? ' social-list' : '')}>{links.map(link => {
+function Socials({locale}: {locale:Locale}) {
+  return <div className="socials">{links.map(link => {
     const isEmail = link.label === 'Email';
     const mark = socialMarks[link.label];
     const label = isEmail ? (locale === 'ar' ? 'البريد الإلكتروني عبر Gmail' : 'Gmail') : link.label;
-    return <a key={link.label} href={link.href} aria-label={label} className={text ? '' : 'icon'}>
+    return <a key={link.label} href={link.href} aria-label={label} className="icon">
       {isEmail ? <Image src={publicPath('/icons/social/gmail.svg')} alt="" width={19} height={15} unoptimized/> :
         link.label === 'TikTok' ? <Image className="social-tiktok" src={publicPath('/icons/social/tiktok.svg')} alt="" width={19} height={20} unoptimized/> :
         mark ? <span className="social-mark" data-brand={mark} aria-hidden="true" style={{ maskImage: 'url(' + publicPath('/icons/social/' + mark + '.svg') + ')' }}/> :
         <ArrowUpRight size={17} aria-hidden="true"/>}
-      {text && <span>{isEmail ? site.email : label}</span>}
     </a>;
   })}</div>;
 }
@@ -91,7 +90,7 @@ export function Home({locale}: {locale:Locale}) {
           <a className="button primary" href="#work">{l('Explore my work','استكشف أعمالي')} <ArrowDown size={17}/></a>
           <Link className="button secondary" href={href(locale,'contact')}>{l('Let’s work together','لنعمل معًا')}</Link>
         </div>
-        <Link className="button quiet" href={href(locale,'resume')}>{l('Show CV','عرض السيرة الذاتية')} <ArrowUpRight size={16}/></Link>
+        <Link className="button quiet" href={href(locale,'about') + '#resume'}>{l('Show CV','عرض السيرة الذاتية')} <ArrowUpRight size={16}/></Link>
       </div>
       <Socials locale={locale}/>
       <Stats locale={locale}/>
@@ -143,30 +142,36 @@ export function Interior({locale,page}: {locale:Locale;page:Exclude<Page,'home'>
   return <div className="shell interior">
     {page === 'projects' && <><Intro eyebrow={l('PORTFOLIO','ملف الأعمال')} title={l('Selected work','أعمال مختارة')} description={l('Explore mobile applications and software built for real-world use.','استكشف تطبيقات الجوال والبرمجيات المصممة لحالات استخدام واقعية.')}/><ProjectGrid locale={locale} projects={publicProjects}/><Cta locale={locale}/></>}
     {page === 'about' && <><Intro eyebrow={pages.about[locale]} title={site.name[locale]} description={site.title[locale]}/>
-      <section className="about-layout"><Portrait locale={locale} large/><div className="prose">{biography.map(para=><p key={para.en}>{para[locale]}</p>)}<p>{l('My engineering background shapes how I approach product work: start with the problem, understand the tradeoffs, and build for the people who will use it.','تؤثر خلفيتي الهندسية في طريقتي لتطوير المنتجات: أبدأ بالمشكلة، وأفهم المفاضلات، وأبني لمن سيستخدم المنتج.')}</p><p>{l('I work on freelance, remote, and contract projects in Egypt, Saudi Arabia, the UAE, and internationally.','أعمل على مشاريع مستقلة وعن بُعد وبعقود في مصر والسعودية والإمارات وأسواق دولية.')}</p></div></section>
-      <section className="section prose"><SectionTitle title={l('Development philosophy','فلسفتي في التطوير')}/><p>{l('I start by understanding the problem. Clean architecture, practical engineering, and intuitive interfaces help me build products people can rely on and teams can keep improving.','أبدأ بفهم المشكلة. تساعدني الهندسة العملية والبنية النظيفة والواجهات الواضحة على بناء منتجات يعتمد عليها المستخدمون ويطوّرها الفريق باستمرار.')}</p><p>{l('My goal is to take more products from their earliest requirements through release and ongoing improvement.','هدفي تطوير المزيد من المنتجات بدءًا من المتطلبات الأولى وصولًا إلى الإطلاق والتحسين المستمر.')}</p></section><Skills locale={locale}/><Timeline locale={locale}/><Cta locale={locale}/></>}
+      <section className="about-layout"><Portrait locale={locale} large/><div className="prose">{biography.map(para=><p key={para.en}>{para[locale]}</p>)}<p>{l('My engineering background shapes how I approach product work: start with the problem, understand the tradeoffs, and build for the people who will use it.','تؤثر خلفيتي الهندسية في طريقتي لتطوير المنتجات: أبدأ بالمشكلة، وأفهم المفاضلات، وأبني لمن سيستخدم المنتج.')}</p><p>{l('I work on freelance, remote, and contract projects in Saudi Arabia, the UAE, and internationally.','أعمل على مشاريع مستقلة وعن بُعد وبعقود في السعودية والإمارات وأسواق دولية.')}</p></div></section>
+      <section className="section prose"><SectionTitle title={l('Development philosophy','فلسفتي في التطوير')}/><p>{l('I start by understanding the problem. Clean architecture, practical engineering, and intuitive interfaces help me build products people can rely on and teams can keep improving.','أبدأ بفهم المشكلة. تساعدني الهندسة العملية والبنية النظيفة والواجهات الواضحة على بناء منتجات يعتمد عليها المستخدمون ويطوّرها الفريق باستمرار.')}</p><p>{l('My goal is to take more products from their earliest requirements through release and ongoing improvement.','هدفي تطوير المزيد من المنتجات بدءًا من المتطلبات الأولى وصولًا إلى الإطلاق والتحسين المستمر.')}</p></section>
+      <section className="section" id="resume">
+        <SectionTitle title={l('CV','السيرة الذاتية')}/>
+        <div className="resume-actions no-print"><PrintButton locale={locale}/>{site.cv && <a className="button quiet" href={publicPath(site.cv)} download><ArrowDownToLine size={17}/>{l('Download CV','تنزيل السيرة الذاتية')}</a>}</div>
+        <section className="section prose">
+          <SectionTitle title={l('Professional summary','الملخص المهني')}/>
+          <p>{l('Software developer with approximately four years of experience and a background in mechatronics engineering. I build cross-platform mobile apps with Flutter and Dart, integrate backend services and automation, and take products from requirements through testing and deployment.', 'مطور برمجيات بخبرة تقارب أربع سنوات وخلفية في هندسة الميكاترونيات. أطوّر تطبيقات جوال متعددة المنصات باستخدام Flutter وDart، وأدمج الخدمات الخلفية والأتمتة، وأتابع تطوير المنتجات من تحديد المتطلبات حتى الاختبار والنشر.')}</p>
+        </section>
+        <section className="section">
+          <SectionTitle title={l('Selected projects','مشاريع مختارة')}/>
+          <ul>{publicProjects.map(project=><li key={project.id}><strong>{project.name[locale]}</strong> · {project.description[locale]}</li>)}</ul>
+        </section>
+        <Skills locale={locale}/>
+        <section className="section">
+          <SectionTitle title={l('Experience & education','الخبرة والتعليم')}/>
+          <Timeline locale={locale}/>
+        </section>
+      </section>
+      <Cta locale={locale}/></>}
     {page === 'services' && <><Intro eyebrow={pages.services[locale]} title={l('From idea to release','من الفكرة إلى الإطلاق')} description={l('Development services for teams building mobile apps, backend systems, and automated workflows.','خدمات تطوير للفرق التي تبني تطبيقات الجوال والأنظمة الخلفية وسير العمل المؤتمت.')}/><ServiceList locale={locale}/><Process locale={locale}/><Cta locale={locale}/></>}
-    {page === 'experience' && <><Intro eyebrow={pages.experience[locale]} title={l('Experience & education','الخبرة والتعليم')} description={l('Mechatronics engineering, professional Flutter training, and software development across industries.','هندسة الميكاترونيات، وتدريب مهني في Flutter، وتطوير البرمجيات في قطاعات متعددة.')}/><Timeline locale={locale}/><Skills locale={locale}/></>}
-    {page === 'lab' && <><Intro eyebrow={l('EXPLORATIONS','استكشافات')} title={pages.lab[locale]} description={l('A space for experiments, developer tools, automation workflows, and ideas in progress.','مساحة للتجارب وأدوات المطورين وسير العمل المؤتمت والأفكار قيد التطوير.')}/><div className="lab-list">
-      {labItems.map(({Icon,title,body}) => <article key={title.en}><Icon size={24}/><h2>{title[locale]}</h2><p>{body[locale]}</p></article>)}</div><Socials locale={locale} text/></>}
+    {page === 'experience' && <><Intro eyebrow={pages.experience[locale]} title={l('Experience & education','الخبرة والتعليم')} description={l('Mechatronics engineering, professional Flutter training, and software development across industries.','هندسة الميكاترونيات، وتدريب مهني في Flutter، وتطوير البرمجيات في قطاعات متعددة.')}/><Timeline locale={locale}/><Skills locale={locale}/>
+      <section className="section" id="lab">
+        <SectionTitle title={l('The Lab','المختبر')}/>
+        <p>{l('A space for experiments, developer tools, automation workflows, and ideas in progress.','مساحة للتجارب وأدوات المطورين وسير العمل المؤتمت والأفكار قيد التطوير.')}</p>
+        <div className="lab-list">
+          {labItems.map(({Icon,title,body}) => <article key={title.en}><Icon size={24}/><h3>{title[locale]}</h3><p>{body[locale]}</p></article>)}
+        </div>
+      </section></>}
     {page === 'contact' && <><Intro eyebrow={pages.contact[locale]} title={l('Let’s build something great.','لنبنِ شيئًا مميزًا.')} description={l('Have an idea for an app, digital platform, or automation? Tell me what you’d like to build.','هل لديك فكرة لتطبيق أو منصة رقمية أو حل للأتمتة؟ أخبرني بما ترغب في بنائه.')}/><InquiryForm locale={locale} endpoint={process.env.GITHUB_PAGES_BUILD === '1' ? process.env.CONTACT_ENDPOINT : '/api/contact'}/></>}
-    {page === 'resume' && <div className="resume">
-      <Intro eyebrow={pages.resume[locale]} title={site.name[locale]} description={site.title[locale]}/>
-      <div className="resume-actions no-print"><PrintButton locale={locale}/>{site.cv && <a className="button quiet" href={publicPath(site.cv)} download><ArrowDownToLine size={17}/>{l('Download CV','تنزيل السيرة الذاتية')}</a>}</div>
-      <section className="section prose">
-        <SectionTitle title={l('Professional summary','الملخص المهني')}/>
-        <p>{l('Software developer with approximately four years of experience and a background in mechatronics engineering. I build cross-platform mobile apps with Flutter and Dart, integrate backend services and automation, and take products from requirements through testing and deployment.', 'مطور برمجيات بخبرة تقارب أربع سنوات وخلفية في هندسة الميكاترونيات. أطوّر تطبيقات جوال متعددة المنصات باستخدام Flutter وDart، وأدمج الخدمات الخلفية والأتمتة، وأتابع تطوير المنتجات من تحديد المتطلبات حتى الاختبار والنشر.')}</p>
-      </section>
-      <Skills locale={locale}/>
-      <section className="section">
-        <SectionTitle title={l('Selected projects','مشاريع مختارة')}/>
-        <ul>{publicProjects.map(project=><li key={project.id}><strong>{project.name[locale]}</strong> · {project.description[locale]}</li>)}</ul>
-      </section>
-      <section className="section">
-        <SectionTitle title={l('Experience & education','الخبرة والتعليم')}/>
-        <Timeline locale={locale}/>
-      </section>
-    </div>}
   </div>;
 }
 
@@ -220,7 +225,7 @@ export function Footer({locale}: {locale:Locale}) {
           <Socials locale={locale}/>
         </div>
         <nav dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={l('Footer navigation','روابط التذييل')}>
-          {(['projects','about','services','experience','lab','contact','resume'] as const).map(page =>
+          {(['projects','about','services','experience','contact'] as const).map(page =>
             <Link key={page} href={href(locale,page)}>{pages[page][locale]}</Link>
           )}
         </nav>

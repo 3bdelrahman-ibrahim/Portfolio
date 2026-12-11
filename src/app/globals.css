@@ -193,7 +193,7 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .large-portrait {width:min(100%,300px);height:auto;aspect-ratio:1}
 .prose {max-width:70ch}
 .prose :is(p,h2) {margin-block-end:16px}
-.prose h2,.case-content aside h2,.gallery-section h2,.lab-list h2 {font-size:1.6rem}
+.prose h2,.case-content aside h2,.gallery-section h2,.lab-list h3 {font-size:1.6rem}
 .timeline {display:grid;gap:18px;margin-top:26px}
 .timeline article {border-inline-start:2px solid var(--line);padding-inline-start:20px}
 .timeline h3 {margin-top:5px}
@@ -201,10 +201,7 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .skill-list>div,.lab-list article {background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}
 .skill-list h3 {display:flex;align-items:center;gap:8px;font-size:1.12rem}
 .lab-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block-end:24px}
-.lab-list h2 {margin-block:10px}
-.social-list {align-items:start;flex-direction:column}
-.social-list a {display:flex;gap:8px;align-items:center;min-height:44px;overflow-wrap:anywhere}
-.social-list a:hover {color:var(--blue)}
+.lab-list h3 {margin-block:10px}
 .inquiry {max-width:760px;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:23px}
 .fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
 .inquiry label {display:grid;gap:6px;font-size:.91rem}
@@ -216,7 +213,6 @@ dialog::backdrop {background:var(--dialog-scrim)}
 [data-theme=light] .form-error {color:#9e2424}
 .inquiry-confirmation {width:min(400px,calc(100vw - 32px));max-width:none;padding:24px;text-align:center}
 .inquiry-confirmation p {margin-block:8px 20px;color:var(--sub)}
-.resume {max-width:900px;margin:auto}
 .resume-actions {display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
 .breadcrumbs,.store-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--sub);margin-bottom:19px}
 .breadcrumbs a:hover {color:var(--blue)}
@@ -311,7 +307,6 @@ dialog::backdrop {background:var(--dialog-scrim)}
   .shell {width:100%}
   .page-intro h1 {font-size:2.5rem}
   .skill-list>div,.timeline article {break-inside:avoid}
-  .social-list a {min-height:0}
 }
 @media(max-width:390px) {
   .mobile-menu {padding-inline:16px}

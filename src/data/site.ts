@@ -27,13 +27,12 @@ export const site = {
 export const pages = {
   home: t('Home', 'الرئيسية'), projects: t('Projects', 'المشاريع'), about: t('About', 'نبذة عني'),
   services: t('Services', 'الخدمات'), contact: t('Contact', 'تواصل'), experience: t('Experience', 'الخبرة'),
-  lab: t('The Lab', 'المختبر'), resume: t('CV', 'السيرة الذاتية'),
 };
 export type Page = keyof typeof pages;
 export const href = (locale: Locale, page: Page = 'home') => '/' + locale + (page === 'home' ? '' : '/' + page);
 
 export const biography = [
-  t("I'm Abdelrahman Ibrahim, a Software Developer based in Cairo, Egypt, specializing in building modern mobile applications and scalable digital solutions.", 'أنا عبدالرحمن إبراهيم، مطور برمجيات متخصص في تطوير تطبيقات الهواتف الذكية والحلول الرقمية المتكاملة.'),
+  t("I'm Abdelrahman Ibrahim, a Software Developer specializing in building modern mobile applications and scalable digital solutions.", 'أنا عبدالرحمن إبراهيم، مطور برمجيات متخصص في تطوير تطبيقات الهواتف الذكية والحلول الرقمية المتكاملة.'),
   t('I combine my engineering background with software development expertise to create reliable, intuitive, and high-performance products. My work spans mobile applications, backend systems, real-time platforms, artificial intelligence, and workflow automation.', 'أجمع بين خلفيتي الهندسية وخبرتي في تطوير البرمجيات لبناء تطبيقات احترافية تتميز بسهولة الاستخدام، والأداء العالي، وقابلية التوسع.'),
   t('From the initial idea to design, development, testing, and deployment, I help businesses and entrepreneurs transform their ideas into meaningful digital products.', 'أعمل على تحويل الأفكار إلى منتجات رقمية متكاملة، بداية من تحليل المتطلبات وتصميم تجربة المستخدم، مرورًا بالتطوير والاختبار، وصولًا إلى النشر والتشغيل.'),
 ];

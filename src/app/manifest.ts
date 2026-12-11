@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${site.name.en} (${site.name.ar})`,
     short_name: site.name.en,
-    description: 'Portfolio of a Flutter and software developer based in Cairo, Egypt.',
+    description: 'Portfolio of a Flutter and software developer.',
     lang: 'en',
     start_url: home,
     scope: home,

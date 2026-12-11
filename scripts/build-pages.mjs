@@ -43,7 +43,7 @@ await writeFile('out/index.html', `<!doctype html>
   </script>
   <noscript><meta http-equiv="refresh" content="0;url=./en/"></noscript>
   <title>Abdelrahman Ibrahim | Flutter &amp; Software Developer</title>
-  <meta name="description" content="Abdelrahman Ibrahim (عبدالرحمن إبراهيم) is a Flutter developer in Cairo, Egypt. Explore his mobile apps, backend development, and AI automation projects.">
+  <meta name="description" content="Abdelrahman Ibrahim (عبدالرحمن إبراهيم) is a Flutter developer. Explore his mobile apps, backend development, and AI automation projects.">
   <link rel="canonical" href="${portfolioUrl}">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta property="og:type" content="website">
