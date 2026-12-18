@@ -10,7 +10,7 @@ export const site = {
   introduction: t('I build modern mobile applications, scalable backend systems, and intelligent digital experiences that turn ideas into real products.', 'أطوّر تطبيقات جوال حديثة وأنظمة خلفية قابلة للتوسع وحلولًا رقمية ذكية تحوّل الأفكار إلى منتجات حقيقية.'),
   origin: process.env.SITE_URL || 'http://localhost:3000',
   availability: false,
-  portrait: '/images/profile/portrait-color.webp',
+  portrait: '/images/profile/portrait.webp',
   cv: '/documents/abdelrahman-ibrahim-cv.pdf',
   email: '3bdelrahman.ibrahim@gmail.com',
   socials: [

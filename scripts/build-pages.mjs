@@ -46,6 +46,7 @@ await writeFile('out/index.html', `<!doctype html>
   <meta name="description" content="Abdelrahman Ibrahim (عبدالرحمن إبراهيم) is a Flutter developer. Explore his mobile apps, backend development, and AI automation projects.">
   <link rel="canonical" href="${portfolioUrl}">
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.png" type="image/png" sizes="192x192">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Abdelrahman Ibrahim">
   <meta property="og:description" content="Software Developer &amp; Digital Product Builder">
