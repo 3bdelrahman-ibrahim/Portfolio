@@ -10,16 +10,18 @@ export const site = {
   introduction: t('I build modern mobile applications, scalable backend systems, and intelligent digital experiences that turn ideas into real products.', 'أطوّر تطبيقات جوال حديثة وأنظمة خلفية قابلة للتوسع وحلولًا رقمية ذكية تحوّل الأفكار إلى منتجات حقيقية.'),
   origin: process.env.SITE_URL || 'http://localhost:3000',
   availability: false,
-  portrait: '/images/profile/portrait.webp', // i will update it
   cv: '/documents/abdelrahman-ibrahim-cv.pdf',
+
+  portrait: '/images/profile/portrait.webp', 
   email: '3bdelrahman.ibrahim@gmail.com',
+
   socials: [
     { label: 'GitHub', href: 'https://github.com/3bdelrahman-ibrahim' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/3bdelrahman-ibrahim' },
     { label: 'Facebook', href: 'https://www.facebook.com/3bdelrahman.ibrahim' },
     { label: 'TikTok', href: 'https://www.tiktok.com/@3bdelrahman_ibrahim' },
     { label: 'Instagram', href: '' },
-    { label: 'Mostaql', href: '' },
+    { label: 'Mostaql', href: 'https://mostaql.com/u/abdelrahmanibr' },
     { label: 'WhatsApp', href: 'https://wa.me/201091602558' },
   ],
 };
