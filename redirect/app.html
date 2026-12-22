@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Abdelrahman Ibrahim — Apps</title>
+  <style>
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; font-family: system-ui, sans-serif; }
+    main { max-width: 32rem; padding: 2rem; text-align: center; }
+    p { line-height: 1.6; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem; }
+    a { color: inherit; padding: .8rem 1.2rem; border: 1px solid; border-radius: .6rem; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Abdelrahman Ibrahim’s apps</h1>
+    <p id="status" role="status">Choose a store to explore my apps.</p>
+    <nav aria-label="App stores">
+      <a id="google" href="https://play.google.com/store/apps/developer?id=Abdelrahman++Ibrahim">Google Play</a>
+      <a id="apple" href="https://apps.apple.com/us/developer/abdelrahman-ibrahim/id1817224462">Apple App Store</a>
+    </nav>
+  </main>
+  <script>
+    const userAgent = navigator.userAgent || '';
+    const platform = navigator.userAgentData?.platform || navigator.platform || '';
+    const isApple = !/Android/i.test(userAgent) &&
+      (/iPhone|iPad|iPod|Macintosh|Mac OS/i.test(userAgent) || /Mac|iPhone|iPad|iPod/i.test(platform));
+    const store = document.getElementById(isApple ? 'apple' : 'google');
+    document.getElementById('status').textContent = 'Opening ' + store.textContent + '… If you stay here, choose a store below.';
+    window.location.replace(store.href);
+  </script>
+</body>
+</html>
