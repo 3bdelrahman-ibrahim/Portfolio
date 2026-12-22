@@ -93,6 +93,9 @@ export function Home({locale}: {locale:Locale}) {
         <Link className="button quiet" href={href(locale,'about') + '#resume'}>{l('Show CV','عرض السيرة الذاتية')} <ArrowUpRight size={16}/></Link>
       </div>
       <Socials locale={locale}/>
+      <div className="store-actions hero-stores" aria-label={l('My apps','تطبيقاتي')}>
+        <StoreButtons locale={locale} googlePlayUrl="https://play.google.com/store/apps/dev?id=8463049699541095936" appStoreUrl="https://apps.apple.com/us/developer/abdelrahman-ibrahim/id1817224462"/>
+      </div>
       <Stats locale={locale}/>
     </div></section>
     <div className="shell">
