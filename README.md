@@ -4,9 +4,6 @@ My Links
 
 Redirects:
 
-https://3bdelrahman-ibrahim.github.io/Portfolio/redirect/stores.html
-
-
 https://3bdelrahman-ibrahim.github.io/Portfolio/redirect/app.html
 
 https://3bdelrahman-ibrahim.github.io/Portfolio/redirect/salam-space.html
@@ -19,7 +16,7 @@ https://3bdelrahman-ibrahim.github.io/Portfolio/redirect/fahs-elriadah.html
 
 Privacy:
 
-Rahim: https://3bdelrahman-ibrahim.github.io/Portfolio/privacy/rahim.html
+https://3bdelrahman-ibrahim.github.io/Portfolio/privacy/ather.html
 
 https://3bdelrahman-ibrahim.github.io/Portfolio/privacy/drive-now.html
 

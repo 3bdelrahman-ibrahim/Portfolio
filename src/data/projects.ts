@@ -27,7 +27,7 @@ const screenshots = (slug: string) => [1, 2, 3].map(index => `/images/${slug}/sc
 
 export const projects: Project[] = [
   entry(1, {
-    slug: 'salam-space', name: t('Rahim', 'رحيم'), category: t('Islamic mobile application', 'تطبيق إسلامي للجوال'), filters: ['mobile'],
+    slug: 'salam-space', name: t('Ather', 'أثر'), category: t('Islamic mobile application', 'تطبيق إسلامي للجوال'), filters: ['mobile'],
     description: t('A daily companion for Muslims', 'رفيق المسلم اليومي'),
     platforms: ['Android', 'iOS'], technologies: ['Flutter', 'Dart'], featured: true, published: true,
     features: [t('Quran and daily Azkar', 'القرآن والأذكار اليومية'), t('Prayer times and Qibla', 'مواقيت الصلاة واتجاه القبلة'), t('Digital Tasbih', 'مسبحة رقمية')],
