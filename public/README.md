@@ -29,7 +29,7 @@ https://3bdelrahman-ibrahim.github.io/Portfolio/privacy/sawn_haqak.html
 --------------------------
 
 Play Store:
-https://play.google.com/store/apps/developer?id=Abdelrahman++Ibrahim
+https://play.google.com/store/apps/dev?id=8463049699541095936
 
 Apple Store:
 https://apps.apple.com/us/developer/abdelrahman-ibrahim/id1817224462
