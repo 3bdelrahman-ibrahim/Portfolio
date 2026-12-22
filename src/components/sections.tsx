@@ -188,21 +188,7 @@ export function CaseStudy({locale,project}: {locale:Locale;project:Project}) {
     <div className="case-heading"><ProjectIcon project={project}/><Intro eyebrow={project.category[locale]} title={project.name[locale]} description={project.description[locale]}/></div>
     <div className="case-meta tags">{project.status && <span>{statuses[project.status][locale]}</span>}{project.platforms.map(item=><span key={item}>{item}</span>)}{project.year && <span>{project.year}</span>}</div>
     <div className="store-actions">
-      {project.googlePlayUrl && <a className="store" href={project.googlePlayUrl}>
-        <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#00D1FF" d="M3 2.5c-.5.4-.8 1-.8 1.7v15.6c0 .7.3 1.3.8 1.7l9.5-9.5Z"/>
-          <path fill="#78E34C" d="M3 2.5c.5-.5 1.3-.6 2-.2l11.4 6.1-3.9 3.6Z"/>
-          <path fill="#FFCE00" d="m16.4 8.4 4.5 2.4a1.4 1.4 0 0 1 0 2.4l-4.5 2.4-3.9-3.6Z"/>
-          <path fill="#FF3B65" d="m12.5 12 3.9 3.6L5 21.7c-.7.4-1.5.3-2-.2Z"/>
-        </svg>
-        <span><small>{l('GET IT ON','متاح على')}</small>Google Play</span>
-      </a>}
-      {project.appStoreUrl && <a className="store" href={project.appStoreUrl}>
-        <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M17.05 12.54c-.03-2.79 2.28-4.15 2.39-4.22-1.31-1.91-3.34-2.17-4.05-2.19-1.71-.18-3.36 1.02-4.23 1.02-.89 0-2.24-1-3.69-.97-1.87.03-3.62 1.11-4.58 2.79-1.98 3.43-.5 8.47 1.4 11.24.95 1.36 2.06 2.88 3.51 2.83 1.42-.06 1.95-.9 3.67-.9 1.7 0 2.2.9 3.68.87 1.52-.02 2.48-1.37 3.4-2.74 1.1-1.56 1.54-3.1 1.56-3.18-.04-.01-2.99-1.14-3.02-4.55ZM14.27 4.34c.76-.95 1.28-2.24 1.13-3.55-1.1.05-2.48.76-3.27 1.69-.7.82-1.33 2.16-1.17 3.42 1.24.09 2.51-.62 3.31-1.56Z"/>
-        </svg>
-        <span><small>{l('DOWNLOAD ON THE','تنزيل من')}</small>App Store</span>
-      </a>}
+      <StoreButtons locale={locale} googlePlayUrl={project.googlePlayUrl} appStoreUrl={project.appStoreUrl}/>
     {([['Website',l('Website','الموقع'),project.websiteUrl],['GitHub','GitHub',project.githubUrl],['Demo',l('Demo','العرض التجريبي'),project.demoUrl]] as const).map(([id,label,url])=>url && <a className="button secondary" key={id} href={url}>{label}</a>)}</div>
     <Artwork project={project} locale={locale} full/>
     {project.screenshots.length > 0 && <Gallery project={project} locale={locale}/>}
@@ -214,6 +200,27 @@ export function CaseStudy({locale,project}: {locale:Locale;project:Project}) {
   </article>;
 }
 
+function StoreButtons({locale, googlePlayUrl, appStoreUrl}: {locale:Locale; googlePlayUrl?:string; appStoreUrl?:string}) {
+  const l=language(locale);
+  return <>
+      {googlePlayUrl && <a className="store" href={googlePlayUrl}>
+        <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#00D1FF" d="M3 2.5c-.5.4-.8 1-.8 1.7v15.6c0 .7.3 1.3.8 1.7l9.5-9.5Z"/>
+          <path fill="#78E34C" d="M3 2.5c.5-.5 1.3-.6 2-.2l11.4 6.1-3.9 3.6Z"/>
+          <path fill="#FFCE00" d="m16.4 8.4 4.5 2.4a1.4 1.4 0 0 1 0 2.4l-4.5 2.4-3.9-3.6Z"/>
+          <path fill="#FF3B65" d="m12.5 12 3.9 3.6L5 21.7c-.7.4-1.5.3-2-.2Z"/>
+        </svg>
+        <span><small>{l('GET IT ON','متاح على')}</small>Google Play</span>
+      </a>}
+      {appStoreUrl && <a className="store" href={appStoreUrl}>
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.05 12.54c-.03-2.79 2.28-4.15 2.39-4.22-1.31-1.91-3.34-2.17-4.05-2.19-1.71-.18-3.36 1.02-4.23 1.02-.89 0-2.24-1-3.69-.97-1.87.03-3.62 1.11-4.58 2.79-1.98 3.43-.5 8.47 1.4 11.24.95 1.36 2.06 2.88 3.51 2.83 1.42-.06 1.95-.9 3.67-.9 1.7 0 2.2.9 3.68.87 1.52-.02 2.48-1.37 3.4-2.74 1.1-1.56 1.54-3.1 1.56-3.18-.04-.01-2.99-1.14-3.02-4.55ZM14.27 4.34c.76-.95 1.28-2.24 1.13-3.55-1.1.05-2.48.76-3.27 1.69-.7.82-1.33 2.16-1.17 3.42 1.24.09 2.51-.62 3.31-1.56Z"/>
+        </svg>
+        <span><small>{l('DOWNLOAD ON THE','تنزيل من')}</small>App Store</span>
+      </a>}
+  </>;
+}
+
 export function Footer({locale}: {locale:Locale}) {
   const l=language(locale);
   return <footer className="footer">
@@ -223,6 +230,9 @@ export function Footer({locale}: {locale:Locale}) {
           <Wordmark locale={locale} showPortrait/>
           <p dir={locale === 'ar' ? 'rtl' : 'ltr'}>{site.title[locale]}</p>
           <Socials locale={locale}/>
+          <div className="store-actions footer-stores" aria-label={l('My apps','تطبيقاتي')}>
+            <StoreButtons locale={locale} googlePlayUrl="https://play.google.com/store/apps/dev?id=8463049699541095936" appStoreUrl="https://apps.apple.com/us/developer/abdelrahman-ibrahim/id1817224462"/>
+          </div>
         </div>
         <nav dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={l('Footer navigation','روابط التذييل')}>
           {(['projects','about','services','experience','contact'] as const).map(page =>

@@ -224,6 +224,8 @@ dialog::backdrop {background:var(--dialog-scrim)}
 .case-study>.artwork .devices {max-width:825px;padding-top:35px}
 .store {display:flex;align-items:center;gap:10px;background:#111827;color:#fff;border:1px solid #536478;border-radius:9px;padding:5px 13px;font-size:1.05rem;line-height:1.15}
 .store small {display:block;font-size:.65rem}
+.footer-stores {margin-top:16px;margin-bottom:0}
+.footer .store small {color:inherit}
 .gallery-section {margin-block:38px}
 .gallery {display:flex;gap:12px;overflow:auto;padding:10px 5px;scroll-snap-type:x mandatory}
 .gallery button {background:var(--panel);border:1px solid var(--line);border-radius:14px;flex:0 0 min(61vw,218px);padding:5px;scroll-snap-align:start}
