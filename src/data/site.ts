@@ -6,8 +6,8 @@ export const isLocale = (locale: string): locale is Locale => locale === 'en' ||
 
 export const site = {
   name: t('Abdelrahman Ibrahim', 'عبدالرحمن إبراهيم'),
-  title: t('Software Developer & Digital Product Builder', 'مطور برمجيات ومنتجات رقمية'),
-  introduction: t('I build modern mobile applications, scalable backend systems, and intelligent digital experiences that turn ideas into real products.', 'أطوّر تطبيقات جوال حديثة وأنظمة خلفية قابلة للتوسع وحلولًا رقمية ذكية تحوّل الأفكار إلى منتجات حقيقية.'),
+  title: t('Tech Founder, Software Builder & Mechatronics Engineer', 'مؤسس تقني ومطور برمجيات ومهندس ميكاترونيات'),
+  introduction: t('I help startups turn ideas into working products through software, automation, and mechatronics. From the first prototype to launch, I bring a founder’s focus and an engineer’s approach.', 'أساعد الشركات الناشئة على تحويل أفكارها إلى منتجات عملية من خلال البرمجيات والأتمتة والميكاترونيات. من النموذج الأولي إلى الإطلاق، أجمع بين رؤية المؤسس ومنهجية المهندس.'),
   origin: process.env.SITE_URL || 'http://localhost:3000',
   availability: false,
   cv: '/documents/abdelrahman-ibrahim-cv.pdf',
@@ -28,43 +28,44 @@ export const site = {
 
 export const pages = {
   home: t('Home', 'الرئيسية'), projects: t('Projects', 'المشاريع'), about: t('About', 'نبذة عني'),
-  services: t('Services', 'الخدمات'), contact: t('Contact', 'تواصل'), experience: t('Experience', 'الخبرة'),
+  services: t('Services', 'الخدمات'), contact: t('Contact', 'تواصل'), experience: t('Experience', 'الخبرة'), links: t('Links', 'الروابط'),
 };
 export type Page = keyof typeof pages;
 export const href = (locale: Locale, page: Page = 'home') => '/' + locale + (page === 'home' ? '' : '/' + page);
 
 export const biography = [
-  t("I'm Abdelrahman Ibrahim, a Software Developer specializing in building modern mobile applications and scalable digital solutions.", 'أنا عبدالرحمن إبراهيم، مطور برمجيات متخصص في تطوير تطبيقات الهواتف الذكية والحلول الرقمية المتكاملة.'),
-  t('I combine my engineering background with software development expertise to create reliable, intuitive, and high-performance products. My work spans mobile applications, backend systems, real-time platforms, artificial intelligence, and workflow automation.', 'أجمع بين خلفيتي الهندسية وخبرتي في تطوير البرمجيات لبناء تطبيقات احترافية تتميز بسهولة الاستخدام، والأداء العالي، وقابلية التوسع.'),
-  t('From the initial idea to design, development, testing, and deployment, I help businesses and entrepreneurs transform their ideas into meaningful digital products.', 'أعمل على تحويل الأفكار إلى منتجات رقمية متكاملة، بداية من تحليل المتطلبات وتصميم تجربة المستخدم، مرورًا بالتطوير والاختبار، وصولًا إلى النشر والتشغيل.'),
+  t("I'm Abdelrahman Ibrahim, a tech founder, software builder, and mechatronics engineer. I help startup founders shape ideas into products they can test, launch, and improve.", 'أنا عبدالرحمن إبراهيم، مؤسس تقني ومطور برمجيات ومهندس ميكاترونيات. أساعد مؤسسي الشركات الناشئة على تحويل أفكارهم إلى منتجات قابلة للاختبار والإطلاق والتحسين.'),
+  t('My work brings together mobile apps, backend systems, AI automation, and the connection between software and physical devices. My mechatronics background helps me think about the whole system, from the user interface to the hardware it connects to.', 'يجمع عملي بين تطبيقات الجوال والأنظمة الخلفية وأتمتة الذكاء الاصطناعي والربط بين البرمجيات والأجهزة. تساعدني خلفيتي في الميكاترونيات على فهم النظام ككل، من واجهة المستخدم إلى الأجهزة المتصلة به.'),
+  t('I work with founders to define a practical first version, make technical decisions, and build toward real user feedback. The goal is a useful product with a clear path to its next stage.', 'أعمل مع المؤسسين لتحديد نسخة أولى عملية، واتخاذ القرارات التقنية، وبناء المنتج واختباره مع المستخدمين. الهدف منتج مفيد وخطوة تالية واضحة لتطويره.'),
 ];
 
 export const skills = [
   { name: t('Mobile development', 'تطوير الجوال'), items: ['Flutter', 'Dart', 'Android', 'iOS', 'Riverpod', 'Bloc', 'GoRouter', 'Dio'] },
   { name: t('Backend & data', 'الأنظمة الخلفية والبيانات'), items: ['Firebase', 'Firestore', 'Supabase', 'PostgreSQL', 'REST APIs', 'Authentication', 'Cloudflare R2'] },
   { name: t('AI & automation', 'الذكاء الاصطناعي والأتمتة'), items: ['OpenAI API', 'Google Gemini', 'n8n', 'AI Agents', 'Webhooks', 'Telegram Bot API'] },
-  { name: t('Engineering tools', 'أدوات التطوير'), items: ['Git', 'GitHub', 'Android Studio', 'Xcode', 'VS Code', 'Cursor', 'Figma', 'Postman'] },
+  { name: t('Development tools', 'أدوات التطوير'), items: ['Git', 'GitHub', 'Android Studio', 'Xcode', 'VS Code', 'Cursor', 'Figma', 'Postman'] },
   { name: t('Architecture', 'هندسة البرمجيات'), items: ['Clean Architecture', 'SOLID', 'Repository Pattern', 'Dependency Injection', 'State Management', 'Offline-first', 'Modular Architecture'] },
 ];
 
 export const services = [
-  { id: 'mobile', name: t('Mobile Application Development', 'تطوير تطبيقات الجوال'), intro: t('Flutter applications for Android and iOS, from the first build to store release.', 'تطبيقات Flutter لأندرويد وآيفون، من أول إصدار تجريبي حتى النشر في المتاجر.'), items: t('Flutter;Android and iOS;Responsive interfaces;Performance optimization;Store deployment', 'Flutter;أندرويد وآيفون;واجهات متجاوبة;تحسين الأداء;النشر في المتاجر') },
-  { id: 'backend', name: t('Backend Development', 'تطوير الأنظمة الخلفية'), intro: t('APIs and data systems that support your product as it grows.', 'واجهات برمجية وأنظمة بيانات تدعم نمو منتجك.'), items: t('REST APIs;Database architecture;Authentication and roles;Firebase and Supabase;Real-time updates;Cloud storage', 'واجهات REST;تصميم قواعد البيانات;المصادقة والصلاحيات;Firebase وSupabase;تحديثات فورية;تخزين سحابي') },
-  { id: 'ai', name: t('AI & Intelligent Automation', 'الذكاء الاصطناعي والأتمتة'), intro: t('Integrate AI where it helps users or takes repetitive work off your team.', 'دمج الذكاء الاصطناعي لخدمة المستخدمين وتخفيف الأعمال المتكررة عن الفريق.'), items: t('OpenAI and Gemini;AI agents;Workflow automation with n8n;Telegram bots;Notifications and reports', 'OpenAI وGemini;وكلاء الذكاء الاصطناعي;أتمتة العمل عبر n8n;بوتات تيليجرام;الإشعارات والتقارير') },
-  { id: 'product', name: t('Digital Product Development', 'تطوير المنتجات الرقمية'), intro: t('Scope an MVP, prototype an idea, or improve a product already in use.', 'تحديد نطاق النسخة الأولية، أو اختبار فكرة بنموذج أولي، أو تحسين منتج قائم.'), items: t('Technical consultation;Requirements analysis;Software architecture;MVPs and prototypes;Maintenance and support', 'استشارات تقنية;تحليل المتطلبات;هندسة البرمجيات;النسخ الأولية والنماذج التجريبية;الصيانة والدعم') },
-  { id: 'ui', name: t('UI Implementation', 'تنفيذ واجهات المستخدم'), intro: t('Translate Figma designs into responsive Flutter interfaces that work in Arabic and English.', 'تحويل تصاميم Figma إلى واجهات Flutter متجاوبة بالعربية والإنجليزية.'), items: t('Figma to Flutter;Design systems;Light and dark themes;RTL interfaces;Custom animations', 'من Figma إلى Flutter;أنظمة التصميم;الوضع الفاتح والداكن;واجهات من اليمين إلى اليسار;حركات مخصصة') },
+  { id: 'mobile', name: t('Mobile Apps for Startups', 'تطبيقات الجوال للشركات الناشئة'), intro: t('Build and launch your first mobile product with Flutter for Android and iOS.', 'بناء أول منتج جوال لشركتك وإطلاقه باستخدام Flutter لأندرويد وآيفون.'), items: t('Flutter;Android and iOS;Responsive interfaces;Performance optimization;Store deployment', 'Flutter;أندرويد وآيفون;واجهات متجاوبة;تحسين الأداء;النشر في المتاجر') },
+  { id: 'backend', name: t('Backend & Product Infrastructure', 'الأنظمة الخلفية والبنية التقنية'), intro: t('Give your startup a foundation for user accounts, data, APIs, and connected services.', 'تأسيس البنية التقنية لشركتك: حسابات المستخدمين والبيانات والواجهات البرمجية والخدمات المتصلة.'), items: t('REST APIs;Database architecture;Authentication and roles;Firebase and Supabase;Real-time updates;Cloud storage', 'واجهات REST;تصميم قواعد البيانات;المصادقة والصلاحيات;Firebase وSupabase;تحديثات فورية;تخزين سحابي') },
+  { id: 'ai', name: t('AI & Intelligent Automation', 'الذكاء الاصطناعي والأتمتة'), intro: t('Help small teams do more with practical AI features and automated operations.', 'مساعدة الفرق الصغيرة على إنجاز المزيد بميزات ذكاء اصطناعي عملية وأتمتة العمليات.'), items: t('OpenAI and Gemini;AI agents;Workflow automation with n8n;Telegram bots;Notifications and reports', 'OpenAI وGemini;وكلاء الذكاء الاصطناعي;أتمتة العمل عبر n8n;بوتات تيليجرام;الإشعارات والتقارير') },
+  { id: 'product', name: t('MVPs & Technical Direction', 'النسخ الأولية والتوجيه التقني'), intro: t('Turn a startup idea into a focused MVP with clear priorities and a practical technical plan.', 'تحويل فكرة شركتك الناشئة إلى نسخة أولية محددة النطاق، بأولويات واضحة وخطة تقنية عملية.'), items: t('Technical consultation;Requirements analysis;Software architecture;MVPs and prototypes;Maintenance and support', 'استشارات تقنية;تحليل المتطلبات;هندسة البرمجيات;النسخ الأولية والنماذج التجريبية;الصيانة والدعم') },
+  { id: 'ui', name: t('Product Interfaces', 'واجهات المنتجات'), intro: t('Build clear, responsive interfaces that help your first users get value in Arabic and English.', 'بناء واجهات واضحة ومتجاوبة تساعد مستخدميك الأوائل على الاستفادة من المنتج بالعربية والإنجليزية.'), items: t('Figma to Flutter;Design systems;Light and dark themes;RTL interfaces;Custom animations', 'من Figma إلى Flutter;أنظمة التصميم;الوضع الفاتح والداكن;واجهات من اليمين إلى اليسار;حركات مخصصة') },
+  { id: 'mechatronics', name: t('Mechatronics & Connected Products', 'الميكاترونيات والمنتجات المتصلة'), intro: t('Explore how your physical product can connect to software, mobile controls, and live data.', 'استكشاف ربط منتجك المادي بالبرمجيات والتحكم عبر الجوال والبيانات الفورية.'), items: t('System requirements;Connected-device prototypes;BLE and IoT integration;Device dashboards;Hardware–software integration', 'متطلبات الأنظمة;نماذج الأجهزة المتصلة;تكامل BLE وإنترنت الأشياء;لوحات متابعة الأجهزة;تكامل الأجهزة والبرمجيات') },
 ];
 
 export const processSteps = [
-  [t('Discovery', 'الاكتشاف'), t('Understand the business, users, requirements, and objectives.', 'فهم النشاط والمستخدمين والمتطلبات والأهداف.')],
-  [t('Planning & architecture', 'التخطيط والهندسة'), t('Define the architecture, database, and delivery milestones.', 'تحديد البنية وقاعدة البيانات ومراحل التسليم.')],
-  [t('Design & development', 'التصميم والتطوير'), t('Build usable, maintainable interfaces and services.', 'بناء واجهات وخدمات سهلة الاستخدام والصيانة.')],
-  [t('Testing & optimization', 'الاختبار والتحسين'), t('Check stability, security, and real-world usage.', 'اختبار الاستقرار والأمان وحالات الاستخدام الواقعية.')],
-  [t('Launch & support', 'الإطلاق والدعم'), t('Prepare deployment, hand over documentation, and provide agreed support.', 'تجهيز النشر وتسليم التوثيق وتقديم الدعم المتفق عليه.')],
+  [t('Understand the opportunity', 'فهم الفرصة'), t('Identify the problem, the first users, and the assumptions worth testing.', 'تحديد المشكلة والمستخدمين الأوائل والافتراضات التي تحتاج إلى اختبار.')],
+  [t('Define the first version', 'تحديد النسخة الأولى'), t('Choose the essential features, technical approach, and delivery milestones.', 'اختيار الميزات الأساسية والمنهج التقني ومراحل التسليم.')],
+  [t('Prototype & build', 'النمذجة والبناء'), t('Build the software and explore device integrations where the product needs them.', 'بناء البرمجيات واستكشاف تكامل الأجهزة عندما يحتاج المنتج إليها.')],
+  [t('Test with real use', 'الاختبار العملي'), t('Check usability, reliability, and how the parts work together.', 'اختبار سهولة الاستخدام والاعتمادية وتكامل أجزاء النظام.')],
+  [t('Launch & iterate', 'الإطلاق والتحسين'), t('Release the product, learn from feedback, and plan the next improvements.', 'إطلاق المنتج والتعلم من ملاحظات المستخدمين وتحديد التحسينات التالية.')],
 ];
 
 export const experience = [
-  { period: t('Software development', 'تطوير البرمجيات'), title: site.title, detail: site.introduction },
+  { period: t('Product building & engineering', 'بناء المنتجات والهندسة'), title: site.title, detail: site.introduction },
   { period: t('Professional training', 'التدريب المهني'), title: t('Flutter Development', 'تطوير تطبيقات Flutter'), detail: t('Route Academy', 'أكاديمية Route') },
   { period: t('2019–2024', '٢٠١٩–٢٠٢٤'), title: t('Bachelor’s in Mechatronics Engineering', 'بكالوريوس هندسة الميكاترونيات'), detail: t('Canadian International College (CIC)', 'الكلية الكندية الدولية (CIC)') },
 ];

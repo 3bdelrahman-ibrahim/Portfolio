@@ -22,7 +22,7 @@ export function InquiryForm({locale,endpoint}: {locale:Locale; endpoint?:string}
       const details = [l('Name', 'الاسم') + ': ' + name];
       if (email) details.push(l('Email', 'البريد الإلكتروني') + ': ' + email);
       if (phone) details.push(l('Phone', 'الهاتف') + ': ' + phone);
-      const subject = l('Portfolio project inquiry', 'استفسار عن مشروع');
+      const subject = l('Startup & product inquiry', 'استفسار عن شركة ناشئة أو منتج');
       const draft = [...details, '', message].join('\r\n');
       const query = new URLSearchParams({ subject, body: draft }).toString().replace(/\+/g, '%20');
       setMessage('');
@@ -49,7 +49,7 @@ export function InquiryForm({locale,endpoint}: {locale:Locale; endpoint?:string}
         <label>{l('Email address (optional)','البريد الإلكتروني (اختياري)')}<input type="email" name="email" autoComplete="email" maxLength={254} dir="ltr"/></label>
         <label>{l('Phone (optional)','الهاتف (اختياري)')}<input type="tel" name="phone" autoComplete="tel" maxLength={40} dir="ltr"/></label>
       </div>
-      <label>{l('Send message','أرسل رسالة')}<textarea name="message" rows={6} maxLength={messageMaxLength} required/></label>
+      <label>{l('Send message','أرسل رسالة')}<textarea name="message" rows={6} placeholder={l('What are you building, who is it for, and what help do you need?', 'ما الذي تبنيه، ولمن، وما الدعم الذي تحتاجه؟')} maxLength={messageMaxLength} required/></label>
       <label className="trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off"/></label>
       {!endpoint && <p>{l('Open a draft in your email app, or email me directly at','افتح مسودة في تطبيق البريد الإلكتروني، أو راسلني مباشرة على')} <a href={`mailto:${site.email}`} dir="ltr">{site.email}</a>.</p>}
       <button ref={submitButton} className="button primary" disabled={busy} type="submit"><Send size={16}/>{endpoint ? (busy ? l('Sending…','جارٍ الإرسال…') : l('Send message','إرسال الرسالة')) : l('Open email draft','افتح مسودة البريد')}</button>

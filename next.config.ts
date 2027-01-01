@@ -28,6 +28,7 @@ const config: NextConfig = {
               'lab',
               'contact',
               'resume',
+              'links',
             ].map((page) => ({
               source: `/${page}`,
               destination: `/en/${page}`,

@@ -44,7 +44,7 @@ try {
   }
   await page.setViewportSize({width:390,height:844});
   await page.goto(base + '/en');
-  await page.getByRole('link',{name:'Explore my work'}).click();
+  await page.getByRole('link',{name:'View my work'}).click();
   await page.waitForFunction(()=>scrollY > 0);
   await page.locator('header .wordmark:visible').click();
   await page.waitForFunction(()=>scrollY === 0);

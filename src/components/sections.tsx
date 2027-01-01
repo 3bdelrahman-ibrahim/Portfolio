@@ -1,3 +1,4 @@
+import { Fragment, type CSSProperties } from 'react';
 import { ArrowDown, ArrowDownToLine, ArrowUpRight, Boxes, Code2, Cpu, Database, FlaskConical, PanelsTopLeft, Smartphone, Workflow } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -7,7 +8,7 @@ import { Artwork, Gallery, Preferences, PrintButton, ProjectCard, ProjectGrid, P
 import { InquiryForm } from './inquiry-form';
 
 const language = (locale:Locale) => (en:string, ar:string) => locale === 'ar' ? ar : en;
-const serviceIcons = [Smartphone,Database,Workflow,Boxes,PanelsTopLeft];
+const serviceIcons = [Smartphone,Database,Workflow,Boxes,PanelsTopLeft,Cpu];
 const skillIcons = [Smartphone,Database,Workflow,Code2,Boxes];
 const socialOrder = ['Facebook', 'LinkedIn', 'TikTok', 'WhatsApp'];
 const links = [
@@ -61,53 +62,69 @@ function Process({locale}: {locale:Locale}) {
 
 function Cta({locale}: {locale:Locale}) {
   const l = language(locale);
-  return <section className="cta"><div><p className="eyebrow">{l('PROJECT INQUIRIES','طلبات المشاريع')}</p><h2>{l('Let’s build something great.','لنبنِ شيئًا مميزًا.')}</h2><p>{l('Tell me what you’re working on and where you’d like to take it.','أخبرني عن مشروعك وإلى أين تريد الوصول به.')}</p></div><Link className="button primary" href={href(locale,'contact')}>{l('Let’s work together','لنعمل معًا')} <ArrowUpRight size={18}/></Link></section>;
+  return <section className="cta"><div><p className="eyebrow">{l('PROJECT INQUIRIES','طلبات المشاريع')}</p><h2>{l('Let’s build your next product.','لنبنِ منتجك القادم.')}</h2><p>{l('From software MVPs to connected products, let’s find a practical way to bring your idea to life.','من النسخ البرمجية الأولية إلى المنتجات المتصلة، لنحدد طريقًا عمليًا لتحويل فكرتك إلى واقع.')}</p></div><Link className="button primary" href={href(locale,'contact')}>{l('Let’s work together','لنعمل معًا')} <ArrowUpRight size={18}/></Link></section>;
+}
+
+function Phones({slug,eager=false}: {slug:string;eager?:boolean}) {
+  return <div className="phones" aria-hidden="true" dir="ltr">{[2,1,3].map(index => <div className="phone" key={index}><Image src={publicPath('/images/' + slug + '/screen-' + index + '.webp')} alt="" width={300} height={650} sizes="(max-width: 860px) 30vw, 220px" loading={eager ? 'eager' : 'lazy'}/></div>)}</div>;
+}
+
+function Marquee() {
+  const items = ['Flutter','Dart','Android','iOS','Firebase','Supabase','REST APIs','n8n','OpenAI','Gemini'];
+  return <div className="marquee" aria-hidden="true" dir="ltr"><div>{[...items,...items].map((item,index) => <span key={index}>{item}<i>✳</i></span>)}</div></div>;
 }
 
 export function Home({locale}: {locale:Locale}) {
   const l = language(locale);
-  return <>
-    <section className="hero"><div className="hero-grid"/><div className="shell hero-inner">
-      <p className="eyebrow">{l('HELLO, I’M','مرحبًا، أنا')}</p>
-      <Portrait locale={locale}/>
-      <h1>{site.name[locale]}<span>.</span></h1>
-      <p className="hero-title">{site.title[locale]}</p>
-      <p className="hero-description">{site.introduction[locale]}</p>
-      {site.availability && <p className="availability">{l('Available for freelance projects','متاح للعمل على مشاريع مستقلة')}</p>}
-      <div className="hero-actions">
-        <Link className="button primary" href={href(locale,'contact')}>{l('Let’s work together','لنعمل معًا')} <ArrowUpRight size={17}/></Link>
-        <a className="button secondary" href="#footer">{l('Scroll to Contacts','انتقل إلى روابط التواصل')} <ArrowDown size={17}/></a>
-      </div>
-      <div className="stats">
-        {([
-          [Code2,l('+4 years','نحو ٤ سنوات'),l('Software development','تطوير البرمجيات')],
-          [Smartphone,'Android & iOS',l('Cross-platform apps','تطبيقات متعددة المنصات')],
-          [PanelsTopLeft,'UI/UX',l('User experience & performance','تجربة المستخدم والأداء')],
-          [Boxes,l('End-to-end','من الفكرة إلى الإطلاق'),l('Product development','تطوير المنتجات')],
-        ] as const).map(([Icon,label,detail]) => <div key={label}><Icon size={21} aria-hidden="true"/><div><strong>{label}</strong><small>{detail}</small></div></div>)}
-      </div>
+  const featured = publicProjects.filter(project => project.featured);
+  return <div className="v2">
+    <section className="v2-hero"><div className="shell">
+      <div className="v2-who"><Portrait locale={locale}/><span><strong>{site.name[locale]}</strong>{site.title[locale]}</span></div>
+      <h1>{l('I help startups turn ideas into working products.','أساعد الشركات الناشئة على تحويل أفكارها إلى منتجات عملية.').split(' ').map((word,index) => <Fragment key={index}><span className="word" style={{animationDelay: index * 70 + 'ms'}}>{word}</span>{' '}</Fragment>)}</h1>
+      <div className="v2-lead"><p>{site.introduction[locale]}</p>
+        <div className="hero-actions">
+          <a className="button primary" href="#work">{l('View my work','شاهد أعمالي')} <ArrowDown size={17}/></a>
+          <a className="button secondary" href="#contact">{l('Contact now','تواصل الآن')} <ArrowUpRight size={17}/></a>
+        </div></div>
+      <div className="v2-stage"><Phones slug="drive-now" eager/></div>
     </div></section>
+    <Marquee/>
     <div className="shell">
-      <section className="section home-work" id="work">
-        <div className="section-heading">
-          <SectionTitle
-            eyebrow={l('PORTFOLIO', 'ملف الأعمال')}
-            title={l('Selected work', 'أعمال مختارة')}
-            description={l('Mobile applications, web applications, and AI automation built for real-world use.', 'تطبيقات الجوال والويب وحلول الذكاء الاصطناعي والأتمتة المصممة للاستخدام الفعلي.')}
-          />
-        </div>
-        <ProjectGrid locale={locale} projects={publicProjects.filter(project => project.featured)}/>
-        <div className="home-work-more">
-          <Link className="button secondary" href={href(locale, 'projects')}>
-            {l('Show more', 'عرض المزيد')} <ArrowUpRight size={16}/>
-          </Link>
-        </div>
+      <dl className="counters">{([[4,'~',l('Years of experience','سنوات خبرة')],[featured.length,'',l('Featured apps','تطبيقات مختارة')],[2,'',l('Platforms: Android & iOS','منصتان: أندرويد وآيفون')]] as const).map(([value,prefix,label]) => {
+        const format = new Intl.NumberFormat(locale === 'ar' ? 'ar-EG' : 'en');
+        return <div key={label}><dt>{label}</dt><dd><span className="sr-only">{prefix}{format.format(value)}</span><span aria-hidden="true" className="odometer" dir="ltr">{prefix}<span className="digit"><span style={{'--value': value} as CSSProperties}>{Array.from({length:10},(_,n) => <b key={n}>{format.format(n)}</b>)}</span></span></span></dd></div>;
+      })}</dl>
+      <section className="section" id="work"><h2 className="v2-heading">{l('Selected products','منتجات مختارة')}</h2>
+        <div className="panels">{featured.map(project => <Link key={project.id} className={'panel ' + project.slug} href={href(locale,'projects') + '/' + project.slug}>
+          <div className="panel-copy"><ProjectIcon project={project}/><h3>{project.name[locale]}</h3><p>{project.description[locale]}</p>
+            {project.features.length > 0 && <ul>{project.features.slice(0,3).map(feature => <li key={feature.en}>{feature[locale]}</li>)}</ul>}
+            <span className="panel-link">{l('Case study','تفاصيل المشروع')} <ArrowUpRight size={18}/></span></div>
+          <Phones slug={project.slug}/>
+        </Link>)}</div>
+        <div className="home-work-more"><Link className="button secondary" href={href(locale,'projects')}>{l('All projects','كل المشاريع')} <ArrowUpRight size={16}/></Link></div>
       </section>
-      <section className="section"><div className="section-heading"><SectionTitle eyebrow={l('SERVICES','الخدمات')} title={l('What I build','ما أعمل على بنائه')}/><Link href={href(locale,'services')} className="button secondary">{l('View services','عرض الخدمات')}</Link></div><ServiceList locale={locale} compact/></section>
-      {testimonials.length > 0 && <section className="section"><SectionTitle title={l('Client feedback','آراء العملاء')}/><div className="testimonials">{testimonials.map(item => <figure key={item.client + item.project}><blockquote>{item.review[locale]}</blockquote><figcaption>{item.photo && <Image src={/^https?:/.test(item.photo) ? item.photo : publicPath(item.photo)} alt="" width={40} height={40}/>} {item.client} · {item.project}{item.country && ' · ' + item.country[locale]}{item.rating ? ' · ' + item.rating + '/5' : null}{item.source && <>{' · '}<a href={item.source}>{l('Read review','قراءة التقييم')}</a></>}</figcaption></figure>)}</div></section>}
-      <Cta locale={locale}/>
+      <section className="section" id="services"><h2 className="v2-heading">{l('How I help startups','كيف أساعد الشركات الناشئة')}</h2>
+        <div className="bento">{services.map((service,index) => {
+          const Icon = serviceIcons[index % serviceIcons.length];
+          return <article key={service.id}><Icon size={30} aria-hidden="true"/><h3><Link href={href(locale,'services') + '#' + service.id}>{service.name[locale]}</Link></h3><p>{service.intro[locale]}</p></article>;
+        })}</div>
+      </section>
+      <section className="section" id="about"><h2 className="v2-heading">{l('About me','نبذة عني')}</h2>
+        <div className="v2-about"><Portrait locale={locale} large/><div className="prose">{biography.map(para => <p key={para.en}>{para[locale]}</p>)}<Socials locale={locale}/></div></div>
+      </section>
+      <section className="section"><h2 className="v2-heading">{l('How I work','كيف أعمل')}</h2>
+        <ol className="steps">{processSteps.map(([title,description]) => <li key={title.en}><h3>{title[locale]}</h3><p>{description[locale]}</p></li>)}</ol>
+      </section>
+      <section className="section" id="experience"><h2 className="v2-heading">{l('Experience & education','الخبرة والتعليم')}</h2><Timeline locale={locale}/></section>
+      {testimonials.length > 0 && <section className="section"><h2 className="v2-heading">{l('Client feedback','آراء العملاء')}</h2><div className="testimonials">{testimonials.map(item => <figure key={item.client + item.project}><blockquote>{item.review[locale]}</blockquote><figcaption>{item.client} · {item.project}</figcaption></figure>)}</div></section>}
+      <section className="v2-contact" id="contact">
+        <div><h2>{l('Building your next venture?','هل تبني مشروعك القادم؟')}</h2><p>{l('Share your idea, the problem you’re solving, and where you need technical help.','أخبرني عن فكرتك والمشكلة التي تحلها والدعم التقني الذي تحتاجه.')}</p>
+          <a className="v2-mail" href={'mailto:' + site.email} dir="ltr">{site.email}</a>
+          <ul>{site.socials.filter(link => ['WhatsApp','LinkedIn','GitHub','Mostaql'].includes(link.label)).map(link => <li key={link.label}><a href={link.href}>{link.label} <ArrowUpRight size={15}/></a></li>)}</ul></div>
+        <InquiryForm locale={locale} endpoint={process.env.GITHUB_PAGES_BUILD === '1' ? process.env.CONTACT_ENDPOINT : '/api/contact'}/>
+      </section>
     </div>
-  </>;
+  </div>;
 }
 
 function Timeline({locale}: {locale:Locale}) {
@@ -124,24 +141,49 @@ function Skills({locale}: {locale:Locale}) {
 
 const labItems = [
   {Icon:Workflow, title:{en:'AI agents & n8n', ar:'الوكلاء الذكيون وn8n'}, body:{en:'Exploring ways to connect AI features, notifications, and routine workflows.', ar:'استكشاف طرق ربط ميزات الذكاء الاصطناعي والإشعارات وسير العمل المتكرر.'}},
-  {Icon:Cpu, title:{en:'BLE & IoT', ar:'البلوتوث منخفض الطاقة وإنترنت الأشياء'}, body:{en:'Device communication and real-time data in mobile interfaces.', ar:'الاتصال بالأجهزة وعرض البيانات الفورية في واجهات الجوال.'}},
+  {Icon:Cpu, title:{en:'BLE & IoT', ar:'البلوتوث منخفض الطاقة وإنترنت الأشياء'}, body:{en:'Exploring how mobile apps, physical devices, and real-time data can work together.', ar:'استكشاف تكامل تطبيقات الجوال والأجهزة المادية والبيانات الفورية.'}},
   {Icon:FlaskConical, title:{en:'Flutter experiments', ar:'تجارب Flutter'}, body:{en:'Prototyping interactions, localization patterns, and mobile interfaces.', ar:'نمذجة التفاعلات وأنماط الترجمة وواجهات الجوال.'}},
   {Icon:Code2, title:{en:'Developer tools & open source', ar:'أدوات المطورين والمصدر المفتوح'}, body:{en:'Utilities and productivity ideas for everyday development.', ar:'أدوات وأفكار إنتاجية لعمليات التطوير اليومية.'}},
 ];
 
+export function Links({locale}: {locale:Locale}) {
+  const l = language(locale);
+  const social = (label:string) => site.socials.find(link => link.label === label)?.href || '';
+  const items = [
+    ['Portfolio', l('Startup products, software & mechatronics','منتجات الشركات الناشئة والبرمجيات والميكاترونيات'), publicPath(href(locale)) + (process.env.GITHUB_PAGES_BUILD === '1' ? '/' : '')],
+    ['Google Play', l('My Android apps','تطبيقاتي على أندرويد'), 'https://play.google.com/store/apps/dev?id=8463049699541095936'],
+    ['App Store', l('My developer page on Apple','صفحة المطور على Apple'), 'https://apps.apple.com/us/developer/abdelrahman-ibrahim/id1817224462'],
+    ['GitHub', l('Code and projects','الكود والمشاريع'), social('GitHub')],
+    ['LinkedIn', l('Professional profile','الملف المهني'), social('LinkedIn')],
+    ['Mostaql', l('Work with me on your product','تعاون معي لبناء منتجك'), social('Mostaql')],
+    ['TikTok', l('Follow me','تابعني'), social('TikTok')],
+    ['Facebook', l('Follow me','تابعني'), social('Facebook')],
+    ['WhatsApp', l('The fastest way to reach me','أسرع طريقة توصلني'), social('WhatsApp')],
+    ['Email', site.email, 'mailto:' + site.email],
+  ].filter(([,,url]) => url);
+  return <div className="links-page">
+    <div className="links-top"><Preferences locale={locale}/></div>
+    <Portrait locale={locale}/>
+    <h1>{site.name[locale]}</h1>
+    <p>{site.title[locale]}</p>
+    <ul>{items.map(([title,note,url],index) => <li key={title} style={{animationDelay: index * 60 + 'ms'}}><a href={url}><span><strong>{title}</strong><small>{note}</small></span><ArrowUpRight size={18} aria-hidden="true"/></a></li>)}</ul>
+    <small>© {new Date().getFullYear()} {site.name[locale]}</small>
+  </div>;
+}
+
 export function Interior({locale,page}: {locale:Locale;page:Exclude<Page,'home'>}) {
   const l = language(locale);
   return <div className="shell interior">
-    {page === 'projects' && <><Intro eyebrow={l('PORTFOLIO','ملف الأعمال')} title={l('Selected work','أعمال مختارة')} description={l('Explore mobile applications and software built for real-world use.','استكشف تطبيقات الجوال والبرمجيات المصممة لحالات استخدام واقعية.')}/><ProjectGrid locale={locale} projects={publicProjects}/><Cta locale={locale}/></>}
+    {page === 'projects' && <><Intro eyebrow={l('PORTFOLIO','ملف الأعمال')} title={l('Selected work','أعمال مختارة')} description={l('A selection of mobile and software products, from practical problems to working solutions.','مجموعة من منتجات الجوال والبرمجيات، من مشكلات عملية إلى حلول قابلة للاستخدام.')}/><ProjectGrid locale={locale} projects={publicProjects}/><Cta locale={locale}/></>}
     {page === 'about' && <><Intro eyebrow={pages.about[locale]} title={site.name[locale]} description={site.title[locale]}/>
-      <section className="about-layout"><Portrait locale={locale} large/><div className="prose">{biography.map(para=><p key={para.en}>{para[locale]}</p>)}<p>{l('My engineering background shapes how I approach product work: start with the problem, understand the tradeoffs, and build for the people who will use it.','تؤثر خلفيتي الهندسية في طريقتي لتطوير المنتجات: أبدأ بالمشكلة، وأفهم المفاضلات، وأبني لمن سيستخدم المنتج.')}</p><p>{l('I work on freelance, remote, and contract projects in Saudi Arabia, the UAE, and internationally.','أعمل على مشاريع مستقلة وعن بُعد وبعقود في السعودية والإمارات وأسواق دولية.')}</p></div></section>
-      <section className="section prose"><SectionTitle title={l('Development philosophy','فلسفتي في التطوير')}/><p>{l('I start by understanding the problem. Clean architecture, practical engineering, and intuitive interfaces help me build products people can rely on and teams can keep improving.','أبدأ بفهم المشكلة. تساعدني الهندسة العملية والبنية النظيفة والواجهات الواضحة على بناء منتجات يعتمد عليها المستخدمون ويطوّرها الفريق باستمرار.')}</p><p>{l('My goal is to take more products from their earliest requirements through release and ongoing improvement.','هدفي تطوير المزيد من المنتجات بدءًا من المتطلبات الأولى وصولًا إلى الإطلاق والتحسين المستمر.')}</p></section>
+      <section className="about-layout"><Portrait locale={locale} large/><div className="prose">{biography.map(para=><p key={para.en}>{para[locale]}</p>)}<p>{l('I bring a mechatronics perspective to product decisions: understand the system, test the assumptions, and make the software and devices work together.','أطبق منظور الميكاترونيات في قرارات المنتج: فهم النظام واختبار الافتراضات وتحقيق التكامل بين البرمجيات والأجهزة.')}</p><p>{l('I collaborate with startup founders and teams remotely, helping them move from an early idea to a practical plan and a working product.','أتعاون عن بُعد مع مؤسسي الشركات الناشئة وفرقها للانتقال من الفكرة الأولية إلى خطة عملية ومنتج يعمل.')}</p></div></section>
+      <section className="section prose"><SectionTitle title={l('How I think about products','كيف أفكر في المنتجات')}/><p>{l('Start with a real problem and build the smallest useful solution. I balance the needs of users, the business, and the engineering work so a first version can lead to a better next version.','أبدأ بمشكلة حقيقية وأبني أصغر حل مفيد لها. أوازن بين احتياجات المستخدمين والعمل والجوانب الهندسية، حتى تكون النسخة الأولى أساسًا لنسخة أفضل.')}</p><p>{l('Whether the idea is an app, an automated workflow, or a connected device, I focus on what we can test, learn, and improve next.','سواء كانت الفكرة تطبيقًا أو سير عمل مؤتمتًا أو جهازًا متصلًا، أركز على ما يمكن اختباره والتعلم منه وتحسينه في الخطوة التالية.')}</p></section>
       <section className="section" id="resume">
         <SectionTitle title={l('CV','السيرة الذاتية')}/>
         <div className="resume-actions no-print"><PrintButton locale={locale}/>{site.cv && <a className="button quiet" href={publicPath(site.cv)} download><ArrowDownToLine size={17}/>{l('Download CV','تنزيل السيرة الذاتية')}</a>}</div>
         <section className="section prose">
           <SectionTitle title={l('Professional summary','الملخص المهني')}/>
-          <p>{l('Software developer with approximately four years of experience and a background in mechatronics engineering. I build cross-platform mobile apps with Flutter and Dart, integrate backend services and automation, and take products from requirements through testing and deployment.', 'مطور برمجيات بخبرة تقارب أربع سنوات وخلفية في هندسة الميكاترونيات. أطوّر تطبيقات جوال متعددة المنصات باستخدام Flutter وDart، وأدمج الخدمات الخلفية والأتمتة، وأتابع تطوير المنتجات من تحديد المتطلبات حتى الاختبار والنشر.')}</p>
+          <p>{l('Tech founder, software builder, and mechatronics engineer with approximately four years of software development experience. I help startups define MVPs, build mobile apps and backend systems, and explore automation and connected-device integrations from prototype to launch.', 'مؤسس تقني ومطور برمجيات ومهندس ميكاترونيات بخبرة تقارب أربع سنوات في تطوير البرمجيات. أساعد الشركات الناشئة على تحديد النسخ الأولية وبناء تطبيقات الجوال والأنظمة الخلفية واستكشاف الأتمتة وتكامل الأجهزة المتصلة، من النموذج الأولي إلى الإطلاق.')}</p>
         </section>
         <section className="section">
           <SectionTitle title={l('Selected projects','مشاريع مختارة')}/>
@@ -154,16 +196,16 @@ export function Interior({locale,page}: {locale:Locale;page:Exclude<Page,'home'>
         </section>
       </section>
       <Cta locale={locale}/></>}
-    {page === 'services' && <><Intro eyebrow={pages.services[locale]} title={l('From idea to release','من الفكرة إلى الإطلاق')} description={l('Development services for teams building mobile apps, backend systems, and automated workflows.','خدمات تطوير للفرق التي تبني تطبيقات الجوال والأنظمة الخلفية وسير العمل المؤتمت.')}/><ServiceList locale={locale}/><Process locale={locale}/><Cta locale={locale}/></>}
-    {page === 'experience' && <><Intro eyebrow={pages.experience[locale]} title={l('Experience & education','الخبرة والتعليم')} description={l('Mechatronics engineering, professional Flutter training, and software development across industries.','هندسة الميكاترونيات، وتدريب مهني في Flutter، وتطوير البرمجيات في قطاعات متعددة.')}/><Timeline locale={locale}/><Skills locale={locale}/>
+    {page === 'services' && <><Intro eyebrow={pages.services[locale]} title={l('Technical help for your next stage','دعم تقني لمرحلتك القادمة')} description={l('Hands-on product building for startups: MVPs, mobile apps, backend systems, automation, and mechatronics prototypes.','بناء عملي لمنتجات الشركات الناشئة: نسخ أولية وتطبيقات جوال وأنظمة خلفية وأتمتة ونماذج ميكاترونيات.')}/><ServiceList locale={locale}/><Process locale={locale}/><Cta locale={locale}/></>}
+    {page === 'experience' && <><Intro eyebrow={pages.experience[locale]} title={l('Experience & education','الخبرة والتعليم')} description={l('The software experience and mechatronics foundation behind my approach to building startup products.','الخبرة البرمجية والأساس الهندسي في الميكاترونيات اللذان يشكلان منهجي في بناء منتجات الشركات الناشئة.')}/><Timeline locale={locale}/><Skills locale={locale}/>
       <section className="section" id="lab">
         <SectionTitle title={l('The Lab','المختبر')}/>
-        <p>{l('A space for experiments, developer tools, automation workflows, and ideas in progress.','مساحة للتجارب وأدوات المطورين وسير العمل المؤتمت والأفكار قيد التطوير.')}</p>
+        <p>{l('A space to explore startup ideas, connected devices, automation, and software prototypes before they become products.','مساحة لاستكشاف أفكار الشركات الناشئة والأجهزة المتصلة والأتمتة والنماذج البرمجية قبل تحويلها إلى منتجات.')}</p>
         <div className="lab-list">
           {labItems.map(({Icon,title,body}) => <article key={title.en}><Icon size={24}/><h3>{title[locale]}</h3><p>{body[locale]}</p></article>)}
         </div>
       </section></>}
-    {page === 'contact' && <><Intro eyebrow={pages.contact[locale]} title={l('Let’s build something great.','لنبنِ شيئًا مميزًا.')} description={l('Have an idea for an app, digital platform, or automation? Tell me what you’d like to build.','هل لديك فكرة لتطبيق أو منصة رقمية أو حل للأتمتة؟ أخبرني بما ترغب في بنائه.')}/><InquiryForm locale={locale} endpoint={process.env.GITHUB_PAGES_BUILD === '1' ? process.env.CONTACT_ENDPOINT : '/api/contact'}/></>}
+    {page === 'contact' && <><Intro eyebrow={pages.contact[locale]} title={l('Let’s build your next product.','لنبنِ منتجك القادم.')} description={l('Tell me about your startup, software idea, or mechatronics product. Share your current stage and what you want to build next.','أخبرني عن شركتك الناشئة أو فكرتك البرمجية أو منتج الميكاترونيات الذي تعمل عليه. شاركني مرحلتك الحالية وما تريد بناءه بعد ذلك.')}/><InquiryForm locale={locale} endpoint={process.env.GITHUB_PAGES_BUILD === '1' ? process.env.CONTACT_ENDPOINT : '/api/contact'}/></>}
   </div>;
 }
 

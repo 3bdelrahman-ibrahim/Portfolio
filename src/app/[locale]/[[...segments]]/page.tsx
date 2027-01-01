@@ -2,15 +2,16 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { href, isLocale, pages, pageUrl, publicPath, site, t, type Page } from '../../../data/site';
 import { publicProjects } from '../../../data/projects';
-import { CaseStudy, Home, Interior } from '../../../components/sections';
+import { CaseStudy, Home, Interior, Links } from '../../../components/sections';
 
 const descriptions = {
-  home:t(`${site.name.en} (${site.name.ar}) is a Flutter developer. Explore his mobile apps, backend development, and AI automation projects.`,`${site.name.ar}، مطور تطبيقات Flutter. استكشف تطبيقاته لأندرويد وآيفون ومشاريعه في تطوير الأنظمة الخلفية وأتمتة الذكاء الاصطناعي.`),
-  projects:t('Explore mobile applications and software projects by Abdelrahman Ibrahim.','استكشف تطبيقات الجوال والمشاريع البرمجية لعبدالرحمن إبراهيم.'),
-  about:t('Meet Abdelrahman Ibrahim and explore his engineering background, development philosophy, and CV.','تعرّف على عبدالرحمن إبراهيم وخلفيته الهندسية وفلسفته في التطوير، واطّلع على سيرته الذاتية.'),
-  services:t('Flutter development, backend systems, AI integration, and digital product development.','تطوير Flutter والأنظمة الخلفية ودمج الذكاء الاصطناعي وتطوير المنتجات الرقمية.'),
-  experience:t('Explore software development experience, engineering education, Flutter training, and experiments from The Lab.','استكشف خبرة تطوير البرمجيات والتعليم الهندسي والتدريب على Flutter وتجارب المختبر.'),
-  contact:t('Get in touch with Abdelrahman Ibrahim to discuss your software project.','تواصل مع عبدالرحمن إبراهيم لمناقشة مشروعك البرمجي.'),
+  home:site.introduction,
+  projects:t('Explore mobile and software products built by Abdelrahman Ibrahim, tech founder and mechatronics engineer.','استكشف منتجات الجوال والبرمجيات التي بناها عبدالرحمن إبراهيم، مؤسس تقني ومهندس ميكاترونيات.'),
+  about:t('Meet Abdelrahman Ibrahim: tech founder, software builder, and mechatronics engineer helping startups turn ideas into products.','تعرّف على عبدالرحمن إبراهيم: مؤسس تقني ومطور برمجيات ومهندس ميكاترونيات يساعد الشركات الناشئة على تحويل الأفكار إلى منتجات.'),
+  services:t('Startup MVPs, mobile apps, backend systems, AI automation, and mechatronics prototypes from idea to launch.','نسخ أولية للشركات الناشئة وتطبيقات جوال وأنظمة خلفية وأتمتة بالذكاء الاصطناعي ونماذج ميكاترونيات، من الفكرة إلى الإطلاق.'),
+  experience:t('Software development experience, mechatronics education, and experiments in connected products and automation.','خبرة في تطوير البرمجيات وتعليم في هندسة الميكاترونيات وتجارب في المنتجات المتصلة والأتمتة.'),
+  links:t('Connect with Abdelrahman Ibrahim, tech founder, software builder, and mechatronics engineer.','تواصل مع عبدالرحمن إبراهيم، مؤسس تقني ومطور برمجيات ومهندس ميكاترونيات.'),
+  contact:t('Discuss your startup idea, software MVP, or connected product with Abdelrahman Ibrahim.','ناقش فكرتك الناشئة أو نسختك البرمجية الأولية أو منتجك المتصل مع عبدالرحمن إبراهيم.'),
 };
 
 const mergedRoutes = {
@@ -42,7 +43,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   if (!isLocale(locale)) notFound();
   const {page,project} = route(segments);
   const title = page === 'home'
-    ? t('Abdelrahman Ibrahim | Flutter & Software Developer', 'عبدالرحمن إبراهيم | مطور برمجيات وتطبيقات Flutter')[locale]
+    ? site.name[locale] + ' | ' + site.title[locale]
     : (project?.name[locale] || pages[page][locale]) + ' — ' + site.name[locale];
   const description = project?.description[locale] || descriptions[page][locale];
   const canonical = pageUrl(locale,page,project?.slug);
@@ -86,5 +87,5 @@ export default async function PortfolioPage({params}:Props) {
     },
   } : null;
   return <>{schema && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>}
-    {project ? <CaseStudy locale={locale} project={project}/> : page === 'home' ? <Home locale={locale}/> : <Interior locale={locale} page={page}/>}</>;
+    {project ? <CaseStudy locale={locale} project={project}/> : page === 'home' ? <Home locale={locale}/> : page === 'links' ? <Links locale={locale}/> : <Interior locale={locale} page={page}/>}</>;
 }
