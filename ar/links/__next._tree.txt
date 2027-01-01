@@ -1,0 +1,10 @@
+:HL["/Portfolio/_next/static/chunks/2jj5g1x3yas2a.css","style"]
+:HL["/Portfolio/_next/static/media/GeistMono_Variable.p.2vtemngyy8z-u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Portfolio/_next/static/media/Geist_Variable-s.p.43azbxi7zpibd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Portfolio/_next/static/media/thmanyahserifdisplay_Bold-s.p.0loz7cdo2h9uh.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Portfolio/_next/static/media/thmanyahserifdisplay_Medium-s.p.37-bee8ms4atz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Portfolio/_next/static/media/thmanyahserifdisplay_Regular-s.p.2g1u361r8-amp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"segments","t":"oc","k":"links","s":[]},"h":64,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"ar","s":["api","fonts"]},"h":48,"c":"$Q2"}]]
+0:{"b":"X3ng6-r-3lo0ASmlCPL0B","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
