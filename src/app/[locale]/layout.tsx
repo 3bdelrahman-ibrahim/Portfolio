@@ -5,7 +5,6 @@ import '../globals.css';
 import { isLocale, locales, publicPath } from '../../data/site';
 import { Header } from '../../components/controls';
 import { ScrollReveal } from '../../components/scroll-reveal';
-import { InteractiveBackground } from '../../components/interactive-background';
 import { Footer } from '../../components/sections';
 
 const inter = localFont({
@@ -84,6 +83,6 @@ export default async function Layout({children,params}: LayoutProps<'/[locale]'>
       {/* eslint-disable-next-line @next/next/no-sync-scripts */}
       <script src={publicPath('/theme.js')}/>
     </head>
-    <body id="top"><InteractiveBackground/><a className="skip" href="#content">{locale === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a><Header locale={locale}/><main id="content">{children}</main><ScrollReveal/><Footer locale={locale}/></body>
+    <body id="top"><a className="skip" href="#content">{locale === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a><Header locale={locale}/><main id="content">{children}</main><ScrollReveal/><Footer locale={locale}/></body>
   </html>;
 }

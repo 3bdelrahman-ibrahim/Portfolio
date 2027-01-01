@@ -2,17 +2,17 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUp, ArrowUpRight, Languages, Menu, Moon, Sun, X, ChevronLeft, ChevronRight, ImageIcon } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Menu, Moon, Sun, X, ChevronLeft, ChevronRight, ImageIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Image from 'next/image';
 import { href, pages, publicPath, type Locale, type Page } from '../data/site';
 import { categories, statuses, type Project } from '../data/projects';
 
-export const primary: Page[] = ['home', 'projects', 'about', 'services', 'experience', 'contact'];
+export const primary: Page[] = ['about', 'services', 'projects', 'experience', 'contact'];
 
 export function Wordmark({ locale, onClick, showPortrait = false }: { locale: Locale; onClick?: () => void; showPortrait?: boolean }) {
-  return <a className="wordmark" href={publicPath(href(locale)) + '#top'} onClick={onClick} aria-label={pages.home[locale]} dir="ltr">{showPortrait && <Image className="wordmark-portrait" src={publicPath('/icon.png')} width={42} height={42} alt="" unoptimized/>}<b>abdelrahman<span>ibrahim<em>_</em></span></b></a>;
+  return <a className="wordmark" href={publicPath(href(locale)) + '#top'} onClick={onClick} aria-label={pages.home[locale]}>{showPortrait && <Image className="wordmark-portrait" src={publicPath('/icon.png')} width={42} height={42} alt="" unoptimized/>}<b>{locale === 'ar' ? 'عبدالرحمن' : 'Abdelrahman'}<em>.</em></b></a>;
 }
 
 export function Preferences({ locale }: { locale: Locale }) {
@@ -27,7 +27,7 @@ export function Preferences({ locale }: { locale: Locale }) {
     <a className="icon language" href={publicPath(path.replace(/^\/(en|ar)(?=\/|$)/, '/' + other))} onClick={() => {
       document.cookie = 'portfolio-locale=' + other + '; Path=' + publicPath('/') + '; Max-Age=31536000; SameSite=Lax';
     }} hrefLang={other} aria-label={locale === 'en' ? 'Switch to Arabic' : 'التبديل إلى الإنجليزية'}>
-      <Languages size={17} aria-hidden="true"/>
+      <span aria-hidden="true">{other === 'ar' ? '🇪🇬' : '🌐'}</span><span>{other.toUpperCase()}</span>
     </a>
     <button className="icon theme" type="button" onClick={toggle} aria-label={locale === 'en' ? 'Switch color theme' : 'تغيير المظهر'}><Sun className="sun" size={17}/><Moon className="moon" size={17}/></button>
   </div>;
@@ -67,22 +67,50 @@ export function ScrollToTop({ locale }: { locale: Locale }) {
 
 export function Header({ locale }: { locale: Locale }) {
   const path = usePathname();
+  const home = path.replace(/\/$/, '') === href(locale);
   const menu = useRef<HTMLDialogElement>(null);
-  const render = (items: Page[]) => items.map(page => {
-    const url = href(locale,page);
-    const current = page === 'home' ? path === url : path === url || path.startsWith(url + '/');
-    return <Link key={page} href={url} aria-current={current ? 'page' : undefined} onClick={() => menu.current?.close()}>{pages[page][locale]}</Link>;
+  const [section, setSection] = useState('');
+  const nav = [
+    { id: 'about', page: 'about', label: pages.about[locale] },
+    { id: 'services', page: 'services', label: pages.services[locale] },
+    { id: 'work', page: 'projects', label: pages.projects[locale] },
+    { id: 'experience', page: 'experience', label: pages.experience[locale] },
+    { id: 'credentials', page: null, label: locale === 'ar' ? 'المؤهلات' : 'Credentials' },
+    { id: 'contact', page: 'contact', label: pages.contact[locale] },
+  ] as const;
+  useEffect(() => {
+    if (!home) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const sections = ['about', 'services', 'work', 'experience', 'credentials', 'contact'];
+        const visible = sections.filter(id => {
+          const element = document.getElementById(id);
+          return element && element.getBoundingClientRect().top <= 180;
+        });
+        setSection(visible.at(-1) || '');
+      });
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', update); };
+  }, [home, path]);
+  const render = () => nav.map(item => {
+    const url = home ? '#' + item.id : item.page ? href(locale, item.page) : href(locale) + '#' + item.id;
+    const current = home ? section === item.id : item.page && path.startsWith(href(locale, item.page));
+    return <Link key={item.id} href={url} aria-current={current ? (home ? 'location' : 'page') : undefined} onClick={() => menu.current?.close()}>{item.label}</Link>;
   });
-  return <header className="header"><div className="shell header-inner">
-    <div className="header-brand"><Wordmark locale={locale}/><Preferences locale={locale}/></div>
-    <nav className="desktop-nav" dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={locale === 'en' ? 'Main navigation' : 'القائمة الرئيسية'}>{render(primary)}</nav>
-    <div className="header-actions">
-      <Link className="button hire" href={href(locale,'contact')}>{locale === 'en' ? 'Let’s talk' : 'راسلني'} <ArrowUpRight size={15}/></Link>
+  return <header className="header"><div className="header-inner">
+    <Wordmark locale={locale}/>
+    <nav className="desktop-nav" aria-label={locale === 'en' ? 'Main navigation' : 'القائمة الرئيسية'}>{render()}</nav>
+    <div className="header-actions"><Preferences locale={locale}/>
+      <Link className="button hire" href={home ? '#contact' : href(locale,'contact')}>{locale === 'en' ? 'Let’s talk' : 'لنتحدث'}</Link>
       <button className="icon menu-trigger" onClick={() => menu.current?.showModal()} aria-label={locale === 'en' ? 'Open menu' : 'فتح القائمة'} aria-haspopup="dialog"><Menu size={20}/></button>
     </div>
-    <dialog ref={menu} className="mobile-menu" dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={locale === 'en' ? 'Navigation menu' : 'قائمة التنقل'}>
-      <div className="menu-top"><Wordmark locale={locale} onClick={() => menu.current?.close()}/><div className="menu-actions"><Preferences locale={locale}/><button className="icon" onClick={() => menu.current?.close()} aria-label={locale === 'en' ? 'Close menu' : 'إغلاق القائمة'}><X size={20}/></button></div></div>
-      <nav>{render(primary)}</nav>
+    <dialog ref={menu} className="mobile-menu" aria-label={locale === 'en' ? 'Navigation menu' : 'قائمة التنقل'}>
+      <div className="menu-top"><Wordmark locale={locale} onClick={() => menu.current?.close()}/><Preferences locale={locale}/><button className="icon" onClick={() => menu.current?.close()} aria-label={locale === 'en' ? 'Close menu' : 'إغلاق القائمة'}><X size={20}/></button></div>
+      <nav>{render()}</nav><Link className="button primary" href={href(locale,'contact')} onClick={() => menu.current?.close()}>{locale === 'en' ? 'Start a conversation' : 'لنبدأ الحديث'}<ArrowUpRight size={18}/></Link>
     </dialog>
   </div></header>;
 }

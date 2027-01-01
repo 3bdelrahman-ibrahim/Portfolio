@@ -1,9 +1,8 @@
-import { Fragment, type CSSProperties } from 'react';
-import { ArrowDown, ArrowDownToLine, ArrowUpRight, Boxes, Code2, Cpu, Database, FlaskConical, PanelsTopLeft, Smartphone, Workflow } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpRight, Boxes, Code2, Cpu, Database, FlaskConical, PanelsTopLeft, Smartphone, Workflow } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { publicProjects, statuses, type Project } from '../data/projects';
-import { biography, experience, href, pages, processSteps, publicPath, services, site, skills, testimonials, type Locale, type Page } from '../data/site';
+import { biography, experience, href, pages, processSteps, publicPath, services, site, skills, type Locale, type Page } from '../data/site';
 import { Artwork, Gallery, Preferences, PrintButton, ProjectCard, ProjectGrid, ProjectIcon, ScrollToTop, Wordmark } from './controls';
 import { InquiryForm } from './inquiry-form';
 
@@ -65,67 +64,7 @@ function Cta({locale}: {locale:Locale}) {
   return <section className="cta"><div><p className="eyebrow">{l('PROJECT INQUIRIES','طلبات المشاريع')}</p><h2>{l('Let’s build your next product.','لنبنِ منتجك القادم.')}</h2><p>{l('From software MVPs to connected products, let’s find a practical way to bring your idea to life.','من النسخ البرمجية الأولية إلى المنتجات المتصلة، لنحدد طريقًا عمليًا لتحويل فكرتك إلى واقع.')}</p></div><Link className="button primary" href={href(locale,'contact')}>{l('Let’s work together','لنعمل معًا')} <ArrowUpRight size={18}/></Link></section>;
 }
 
-function Phones({slug,eager=false}: {slug:string;eager?:boolean}) {
-  return <div className="phones" aria-hidden="true" dir="ltr">{[2,1,3].map(index => <div className="phone" key={index}><Image src={publicPath('/images/' + slug + '/screen-' + index + '.webp')} alt="" width={300} height={650} sizes="(max-width: 860px) 30vw, 220px" loading={eager ? 'eager' : 'lazy'}/></div>)}</div>;
-}
-
-function Marquee() {
-  const items = ['Flutter','Dart','Android','iOS','Firebase','Supabase','REST APIs','n8n','OpenAI','Gemini'];
-  return <div className="marquee" aria-hidden="true" dir="ltr"><div>{[...items,...items].map((item,index) => <span key={index}>{item}<i>✳</i></span>)}</div></div>;
-}
-
-export function Home({locale}: {locale:Locale}) {
-  const l = language(locale);
-  const featured = publicProjects.filter(project => project.featured);
-  return <div className="v2">
-    <section className="v2-hero"><div className="shell">
-      <div className="v2-who"><Portrait locale={locale}/><span><strong>{site.name[locale]}</strong>{site.title[locale]}</span></div>
-      <h1>{l('I help startups turn ideas into working products.','أساعد الشركات الناشئة على تحويل أفكارها إلى منتجات عملية.').split(' ').map((word,index) => <Fragment key={index}><span className="word" style={{animationDelay: index * 70 + 'ms'}}>{word}</span>{' '}</Fragment>)}</h1>
-      <div className="v2-lead"><p>{site.introduction[locale]}</p>
-        <div className="hero-actions">
-          <a className="button primary" href="#work">{l('View my work','شاهد أعمالي')} <ArrowDown size={17}/></a>
-          <a className="button secondary" href="#contact">{l('Contact now','تواصل الآن')} <ArrowUpRight size={17}/></a>
-        </div></div>
-      <div className="v2-stage"><Phones slug="drive-now" eager/></div>
-    </div></section>
-    <Marquee/>
-    <div className="shell">
-      <dl className="counters">{([[4,'~',l('Years of experience','سنوات خبرة')],[featured.length,'',l('Featured apps','تطبيقات مختارة')],[2,'',l('Platforms: Android & iOS','منصتان: أندرويد وآيفون')]] as const).map(([value,prefix,label]) => {
-        const format = new Intl.NumberFormat(locale === 'ar' ? 'ar-EG' : 'en');
-        return <div key={label}><dt>{label}</dt><dd><span className="sr-only">{prefix}{format.format(value)}</span><span aria-hidden="true" className="odometer" dir="ltr">{prefix}<span className="digit"><span style={{'--value': value} as CSSProperties}>{Array.from({length:10},(_,n) => <b key={n}>{format.format(n)}</b>)}</span></span></span></dd></div>;
-      })}</dl>
-      <section className="section" id="work"><h2 className="v2-heading">{l('Selected products','منتجات مختارة')}</h2>
-        <div className="panels">{featured.map(project => <Link key={project.id} className={'panel ' + project.slug} href={href(locale,'projects') + '/' + project.slug}>
-          <div className="panel-copy"><ProjectIcon project={project}/><h3>{project.name[locale]}</h3><p>{project.description[locale]}</p>
-            {project.features.length > 0 && <ul>{project.features.slice(0,3).map(feature => <li key={feature.en}>{feature[locale]}</li>)}</ul>}
-            <span className="panel-link">{l('Case study','تفاصيل المشروع')} <ArrowUpRight size={18}/></span></div>
-          <Phones slug={project.slug}/>
-        </Link>)}</div>
-        <div className="home-work-more"><Link className="button secondary" href={href(locale,'projects')}>{l('All projects','كل المشاريع')} <ArrowUpRight size={16}/></Link></div>
-      </section>
-      <section className="section" id="services"><h2 className="v2-heading">{l('How I help startups','كيف أساعد الشركات الناشئة')}</h2>
-        <div className="bento">{services.map((service,index) => {
-          const Icon = serviceIcons[index % serviceIcons.length];
-          return <article key={service.id}><Icon size={30} aria-hidden="true"/><h3><Link href={href(locale,'services') + '#' + service.id}>{service.name[locale]}</Link></h3><p>{service.intro[locale]}</p></article>;
-        })}</div>
-      </section>
-      <section className="section" id="about"><h2 className="v2-heading">{l('About me','نبذة عني')}</h2>
-        <div className="v2-about"><Portrait locale={locale} large/><div className="prose">{biography.map(para => <p key={para.en}>{para[locale]}</p>)}<Socials locale={locale}/></div></div>
-      </section>
-      <section className="section"><h2 className="v2-heading">{l('How I work','كيف أعمل')}</h2>
-        <ol className="steps">{processSteps.map(([title,description]) => <li key={title.en}><h3>{title[locale]}</h3><p>{description[locale]}</p></li>)}</ol>
-      </section>
-      <section className="section" id="experience"><h2 className="v2-heading">{l('Experience & education','الخبرة والتعليم')}</h2><Timeline locale={locale}/></section>
-      {testimonials.length > 0 && <section className="section"><h2 className="v2-heading">{l('Client feedback','آراء العملاء')}</h2><div className="testimonials">{testimonials.map(item => <figure key={item.client + item.project}><blockquote>{item.review[locale]}</blockquote><figcaption>{item.client} · {item.project}</figcaption></figure>)}</div></section>}
-      <section className="v2-contact" id="contact">
-        <div><h2>{l('Building your next venture?','هل تبني مشروعك القادم؟')}</h2><p>{l('Share your idea, the problem you’re solving, and where you need technical help.','أخبرني عن فكرتك والمشكلة التي تحلها والدعم التقني الذي تحتاجه.')}</p>
-          <a className="v2-mail" href={'mailto:' + site.email} dir="ltr">{site.email}</a>
-          <ul>{site.socials.filter(link => ['WhatsApp','LinkedIn','GitHub','Mostaql'].includes(link.label)).map(link => <li key={link.label}><a href={link.href}>{link.label} <ArrowUpRight size={15}/></a></li>)}</ul></div>
-        <InquiryForm locale={locale} endpoint={process.env.GITHUB_PAGES_BUILD === '1' ? process.env.CONTACT_ENDPOINT : '/api/contact'}/>
-      </section>
-    </div>
-  </div>;
-}
+export { Home } from './home';
 
 function Timeline({locale}: {locale:Locale}) {
   return <div className="timeline">{experience.map(event => <article key={event.period.en + event.title.en}><span className="micro">{event.period[locale]}</span><h3>{event.title[locale]}</h3><p>{event.detail[locale]}</p></article>)}</div>;
@@ -256,29 +195,16 @@ function StoreButtons({locale, googlePlayUrl, appStoreUrl}: {locale:Locale; goog
 }
 
 export function Footer({locale}: {locale:Locale}) {
-  const l=language(locale);
+  const l = language(locale);
+  const whatsapp = site.socials.find(link => link.label === 'WhatsApp');
   return <footer className="footer" id="footer">
     <div className="shell">
-      <div className="footer-main">
-        <div>
-          <Wordmark locale={locale} showPortrait/>
-          <p dir={locale === 'ar' ? 'rtl' : 'ltr'}>{site.title[locale]}</p>
-          <Socials locale={locale}/>
-          <div className="store-actions footer-stores" aria-label={l('My apps','تطبيقاتي')}>
-            <StoreButtons locale={locale} googlePlayUrl="https://play.google.com/store/apps/dev?id=8463049699541095936" appStoreUrl="https://apps.apple.com/us/developer/abdelrahman-ibrahim/id1817224462"/>
-          </div>
-        </div>
-        <nav dir={locale === 'ar' ? 'rtl' : 'ltr'} aria-label={l('Footer navigation','روابط التذييل')}>
-          {(['projects','about','services','experience','contact'] as const).map(page =>
-            <Link key={page} href={href(locale,page)}>{pages[page][locale]}</Link>
-          )}
-        </nav>
-      </div>
-      <div className="footer-bottom">
-        <Preferences locale={locale}/>
-        <small>© {new Date().getFullYear()} {site.name[locale]}. {l('All rights reserved.','جميع الحقوق محفوظة.')}</small>
-      </div>
+      <div className="footer-invitation"><p className="eyebrow">{l('What’s next?', 'ما الخطوة القادمة؟')}</p><h2>{l('Let’s make something', 'لنبنِ شيئًا')}<br/><em>{l('worth building.', 'يستحق أن يُبنى.')}</em></h2><p>{l('A useful product begins with a good conversation.', 'كل منتج مفيد يبدأ بمحادثة جيدة.')}</p><div className="hero-actions"><Link className="button primary" href={href(locale,'contact')}>{l('Start a conversation','لنبدأ الحديث')}<span className="button-circle"><ArrowUpRight size={19}/></span></Link><a className="button secondary" href={'mailto:' + site.email}>{l('Say hello', 'قل مرحبًا')}<ArrowUpRight size={17}/></a></div></div>
+      <div className="footer-main"><div className="footer-brand"><Wordmark locale={locale}/><p>{site.title[locale]}</p><Socials locale={locale}/></div><div><h3>{l('Explore', 'استكشف')}</h3><nav aria-label={l('Footer navigation','روابط التذييل')}>{(['about','services','projects','experience','contact'] as const).map(page => <Link key={page} href={href(locale,page)}>{pages[page][locale]}</Link>)}</nav></div><div className="footer-connect"><h3>{l('Find me here', 'تجدني هنا')}</h3><a href={'mailto:' + site.email} dir="ltr">{site.email}</a><Link href={href(locale,'links')}>{l('All my links', 'كل روابطي')}<ArrowUpRight size={15}/></Link><a href={publicPath(site.cv)} download>{l('Download CV', 'تنزيل السيرة الذاتية')}<ArrowDownToLine size={15}/></a><div className="store-actions footer-stores"><StoreButtons locale={locale} googlePlayUrl="https://play.google.com/store/apps/dev?id=8463049699541095936" appStoreUrl="https://apps.apple.com/us/developer/abdelrahman-ibrahim/id1817224462"/></div></div></div>
+      <div className="footer-name" aria-hidden="true">{l('Abdelrahman.', 'عبدالرحمن.')}</div>
+      <div className="footer-bottom"><small>© {new Date().getFullYear()} {site.name[locale]}</small><span>{l('Built with curiosity. Made with care.', 'بفضولٍ نبني. وباهتمامٍ نتقن.')}</span><a href="#top">{l('Back to top', 'العودة للأعلى')} ↑</a></div>
     </div>
+    {whatsapp && <a className="floating-whatsapp no-print" href={whatsapp.href} aria-label={l('Chat on WhatsApp', 'تواصل عبر واتساب')}><Image src={publicPath('/icons/social/whatsapp.svg')} alt="" width={27} height={27} unoptimized/></a>}
     <ScrollToTop locale={locale}/>
   </footer>;
 }

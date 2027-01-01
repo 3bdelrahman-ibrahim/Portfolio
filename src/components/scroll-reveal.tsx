@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 const targets = [
-  '.v2-heading', '.counters', '.panel', '.bento article', '.steps li', '.section-title', '.project-card', '.service-list article', '.process li',
+  '.showcase-heading', '.spotlight-layout', '.profile-card', '.about-statement', '.method-grid li', '.feature-project', '.impact-grid', '.credential-list article', '.section-title', '.project-card', '.service-list article', '.process li',
   '.timeline article', '.skill-list > div', '.lab-list article', '.gallery-section > h2', '.gallery',
   '.case-content .prose section', '.case-content aside', '.cta',
 ].join(', ');

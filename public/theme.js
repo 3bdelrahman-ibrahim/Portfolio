@@ -1,5 +1,4 @@
 (() => {
-  const deviceTheme = window.matchMedia('(prefers-color-scheme: dark)');
   const root = document.documentElement;
 
   function applyTheme() {
@@ -9,11 +8,10 @@
     if (savedTheme === 'light' || savedTheme === 'dark') {
       root.dataset.theme = savedTheme;
     } else {
-      root.dataset.theme = deviceTheme.matches ? 'dark' : 'light';
+      root.dataset.theme = 'dark';
     }
   }
 
 
   applyTheme();
-  deviceTheme.addEventListener('change', applyTheme);
 })();
