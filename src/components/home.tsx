@@ -1,8 +1,8 @@
+import { ArrowDown, ArrowUpRight, Check, Cpu, Layers3, Mail, MapPin, Smartphone, Sparkles, Workflow } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Check, Cpu, Layers3, Mail, MapPin, Smartphone, Sparkles, Workflow } from 'lucide-react';
-import { biography, href, processSteps, publicPath, site, skills, type Locale } from '../data/site';
 import { publicProjects } from '../data/projects';
+import { biography, href, processSteps, publicPath, site, skills, type Locale } from '../data/site';
 import { Artwork, ProjectIcon } from './controls';
 import { InquiryForm } from './inquiry-form';
 import { CareerAccordion, CvPreview, PortfolioGuide, RotatingWord, ServicesDeck } from './showcase';
@@ -36,7 +36,7 @@ export function Home({ locale }: { locale: Locale }) {
       </div>
     </section>
 
-    <div className="skill-ribbons" aria-hidden="true" dir="ltr">{[technology, ['Mobile Products', 'Backend Systems', 'MVP Development', 'AI Automation', 'Connected Devices', 'Product Design']].map((items, row) => <div className={'skill-ribbon ribbon-' + row} key={row}><div>{[...items, ...items].map((item, index) => <span key={index}>{item}<i>✳</i></span>)}</div></div>)}</div>
+    <div className="skill-ribbons" aria-hidden="true" dir="ltr">{[technology, ['Mobile Products', 'Backend Systems', 'MVP Development', 'AI Automation', 'Connected Devices', 'Product Design']].map((items, row) => <div className={'skill-ribbon ribbon-' + row} key={row}><div>{[...items, ...items].map((item, index) => <span key={index}>{item}<i>✺</i></span>)}</div></div>)}</div>
 
     <section className="shell showcase-section latest-section" id="latest">
       <Heading eyebrow={l('In the spotlight', 'تحت الضوء')} title={l('Small rituals. A meaningful product.', 'تفاصيل صغيرة. وأثر يستمر.')}/>
