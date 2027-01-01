@@ -1,6 +1,6 @@
-:HL["/Portfolio/_next/static/chunks/24isy467np3vd.css","style"]
+:HL["/Portfolio/_next/static/chunks/0z2qzh5tfpzee.css","style"]
 :HL["/Portfolio/_next/static/media/GeistMono_Variable.p.2vtemngyy8z-u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"segments","t":"oc","k":"projects/salam-space","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":["api","fonts"]},"h":48,"c":"$Q2"}]]
-0:{"b":"B7Y67gOq6pziwsmM6CHU2","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"BCWRrz5MENlOLbOYz--MC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
